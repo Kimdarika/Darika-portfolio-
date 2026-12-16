@@ -1,0 +1,695 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Darika Kim — UI/UX Designer &amp; Frontend Developer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8ba6fbf36f1233bb===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'off-white': '#F8FAFC',
+        'deep-navy': '#0F172A',
+        'royal-blue': '#2563EB',
+        'muted-slate': '#475569',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#0F172A',
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'on-primary-hover': '#FFFFFF',
+        'primary-tint': '#EEF0FF',
+        'on-primary-tint': '#002A78',
+        'navy': '#0F172A',
+        'on-navy': '#F8FAFC',
+        'navy-muted': '#94A3B8',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-tint': '#DCFCE7',
+        'on-success-tint': '#14532D',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-tint': '#FFEDEA',
+        'on-error-tint': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '88px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'title': ['"Noto Sans Khmer"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'khmer-title': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'khmer-body': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-lift': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;family=Noto+Sans+Khmer:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-tint selection:text-on-primary-tint">
+  <div class="min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline">
+      <div class="max-w-[1280px] mx-auto px-gutter-xl h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="#home" class="font-headline text-headline-sm text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm px-gutter-xs py-gutter-xs">
+          <span data-design-text-token="headline-sm">Darika Kim</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#home" class="font-label text-label-lg text-on-surface hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm px-gutter-xs py-gutter-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="#about-skills" class="font-label text-label-lg text-muted-slate hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm px-gutter-xs py-gutter-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">About &amp; Skills</span>
+          </a>
+          <a href="#featured-work" class="font-label text-label-lg text-muted-slate hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm px-gutter-xs py-gutter-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Projects</span>
+          </a>
+          <a href="#experience" class="font-label text-label-lg text-muted-slate hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm px-gutter-xs py-gutter-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Experience</span>
+          </a>
+          <a href="#contact" class="font-label text-label-lg text-muted-slate hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm px-gutter-xs py-gutter-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Contact</span>
+          </a>
+        </nav>
+
+        <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-expanded="false" aria-controls="mobile-nav-panel" aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded bg-surface-card text-on-surface border border-outline-strong hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <nav id="mobile-nav-panel" aria-label="Mobile navigation" hidden class="md:hidden border-t border-outline bg-surface-card px-page-margin py-gutter-md flex flex-col gap-gutter-xs">
+        <a href="#home" class="min-h-[44px] flex items-center font-label text-label-lg text-on-surface px-gutter-sm rounded hover:bg-surface-subtle"><span data-design-text-token="label-lg">Home</span></a>
+        <a href="#about-skills" class="min-h-[44px] flex items-center font-label text-label-lg text-muted-slate px-gutter-sm rounded hover:bg-surface-subtle"><span data-design-text-token="label-lg">About &amp; Skills</span></a>
+        <a href="#featured-work" class="min-h-[44px] flex items-center font-label text-label-lg text-muted-slate px-gutter-sm rounded hover:bg-surface-subtle"><span data-design-text-token="label-lg">Projects</span></a>
+        <a href="#experience" class="min-h-[44px] flex items-center font-label text-label-lg text-muted-slate px-gutter-sm rounded hover:bg-surface-subtle"><span data-design-text-token="label-lg">Experience</span></a>
+        <a href="#contact" class="min-h-[44px] flex items-center font-label text-label-lg text-muted-slate px-gutter-sm rounded hover:bg-surface-subtle"><span data-design-text-token="label-lg">Contact</span></a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero -->
+      <section id="home" class="border-b border-outline">
+        <div class="max-w-[1280px] mx-auto px-gutter-xl py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <p class="font-label text-label-lg text-primary">
+                <span data-design-text-token="label-lg">UI/UX Designer &amp; Frontend Developer</span>
+              </p>
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+                Hi, I’m Darika Kim.
+              </h1>
+            </div>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-muted-slate max-w-prose text-pretty">
+              I’m a Web Programming student at Passerelles Numériques Cambodia. I design responsive interfaces in Figma and build websites with HTML, CSS, JavaScript, Tailwind CSS, and React. During my internship at SKAI Technology, I worked on an AI workspace and a multilingual corporate website.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="#featured-work" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">View My Work</span>
+              </a>
+
+              <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-surface-card text-on-surface border border-outline-strong hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Get in Touch</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Typographic Initials Composition (No portrait supplied) -->
+          <div class="lg:col-span-5">
+            <div class="bg-surface-card border border-outline rounded-lg p-gutter-xl shadow-[0_12px_32px_-12px_rgba(15,23,42,0.08)] flex flex-col justify-between gap-gutter-xl min-h-[340px]">
+              <div class="flex items-center justify-between gap-gutter-md border-b border-outline pb-gutter-md">
+                <span class="font-label text-label-md text-muted-slate" data-design-text-token="label-md">Phnom Penh, Cambodia</span>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-tint text-on-primary-tint">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">SKAI Technology Intern</span>
+                </span>
+              </div>
+
+              <div class="flex items-center justify-center py-gutter-lg">
+                <div class="relative flex items-center justify-center w-44 h-44 rounded-xl bg-surface-subtle border border-outline">
+                  <span class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tracking-tight select-none" data-design-text-token="display-lg">DK</span>
+                  <span class="absolute -bottom-3 -right-3 w-10 h-10 rounded-md bg-primary flex items-center justify-center text-on-primary">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">draw</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter-md border-t border-outline pt-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">Focus</span>
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Figma &amp; React</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">Languages</span>
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Khmer, English (B2)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Work at SKAI Technology -->
+      <section id="featured-work" class="border-b border-outline">
+        <div class="max-w-[1280px] mx-auto px-gutter-xl py-section-lg flex flex-col gap-section-sm">
+          <div class="flex flex-col gap-gutter-sm max-w-prose">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Featured Work at SKAI Technology
+            </h2>
+            <p class="font-body text-body-lg text-muted-slate text-pretty" data-design-text-token="body-lg">
+              Two client and product engagements from my UI/UX Design internship in Phnom Penh, spanning desktop workspaces, responsive marketing pages, and Khmer localization.
+            </p>
+          </div>
+
+          <!-- Project 1: Sorya AI -->
+          <article class="bg-surface-card border border-outline rounded-lg p-gutter-xl shadow-[0_12px_32px_-12px_rgba(15,23,42,0.08)] flex flex-col gap-gutter-xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+              <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+                <span class="inline-flex self-start items-center px-gutter-md py-gutter-xs rounded-full bg-primary-tint text-on-primary-tint">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">AI Workspace · Desktop &amp; Mobile</span>
+                </span>
+                <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                  Sorya AI · AI Workspace
+                </h3>
+                <p class="font-body text-body-md text-muted-slate text-pretty" data-design-text-token="body-md">
+                  Sorya AI helps teams manage files, organize projects, and create documents with AI, including documents in Khmer.
+                </p>
+                <div class="border-t border-outline pt-gutter-md flex flex-col gap-gutter-xs">
+                  <h4 class="font-label text-label-md text-on-surface" data-design-text-token="label-md">My contribution</h4>
+                  <p class="font-body text-body-sm text-muted-slate text-pretty" data-design-text-token="body-sm">
+                    Designed desktop and mobile interfaces for file management, project workspaces, and document editing—covering file upload, document search, and explicit empty, success, and error states.
+                  </p>
+                </div>
+                <div class="pt-gutter-sm">
+                  <a href="../sorya-ai-case-study/SoryaAICaseStudy.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">View Case Study</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Wide Visual Area: Desktop Workspace + Document Editor + Mobile Screen -->
+              <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-stretch">
+                <!-- Desktop File Workspace -->
+                <div class="md:col-span-8 bg-surface-subtle border border-outline rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md">
+                  <div class="flex items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-sm">
+                    <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Desktop File Workspace</span>
+                    <span class="font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">Placeholder · Asset Pending</span>
+                  </div>
+                  <div class="bg-surface-card border border-outline rounded-sm p-gutter-md flex flex-col gap-gutter-sm">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <div class="flex items-center gap-gutter-xs text-muted-slate">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">search</span>
+                        <span class="font-body text-body-sm" data-design-text-token="body-sm">Search project files...</span>
+                      </div>
+                      <span class="px-gutter-sm py-gutter-xs rounded bg-primary-tint text-on-primary-tint font-label text-label-sm" data-design-text-token="label-sm">Upload File</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-xs">
+                      <div class="p-gutter-sm rounded-sm bg-surface-subtle border border-outline flex flex-col gap-gutter-xs">
+                        <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Empty State</span>
+                        <span class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">No files yet</span>
+                      </div>
+                      <div class="p-gutter-sm rounded-sm bg-success-tint text-on-success-tint flex flex-col gap-gutter-xs">
+                        <span class="font-label text-label-sm" data-design-text-token="label-sm">Success State</span>
+                        <span class="font-body text-body-sm" data-design-text-token="body-sm">Indexed</span>
+                      </div>
+                      <div class="p-gutter-sm rounded-sm bg-error-tint text-on-error-tint flex flex-col gap-gutter-xs">
+                        <span class="font-label text-label-sm" data-design-text-token="label-sm">Error State</span>
+                        <span class="font-body text-body-sm" data-design-text-token="body-sm">Retry upload</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bg-surface-card border border-outline rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Document Editor (AI + Khmer)</span>
+                      <span class="font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">Placeholder · Asset Pending</span>
+                    </div>
+                    <p lang="km" class="font-title text-khmer-body text-muted-slate" data-design-text-token="khmer-body">
+                      សង្ខេបឯកសារគម្រោង និងកំណត់ចំណាំក្រុមការងារ
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Mobile File-Management Screen -->
+                <div class="md:col-span-4 bg-surface-subtle border border-outline rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs border-b border-outline pb-gutter-sm">
+                    <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Mobile File Screen</span>
+                    <span class="font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">Placeholder · Asset Pending</span>
+                  </div>
+                  <div class="bg-surface-card border border-outline rounded-sm p-gutter-sm flex-1 flex flex-col justify-between gap-gutter-sm">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Files</span>
+                      <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">upload_file</span>
+                    </div>
+                    <div class="flex flex-col gap-gutter-xs">
+                      <div class="p-gutter-xs rounded-sm bg-surface-subtle border border-outline font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Q4 Proposal.pdf</div>
+                      <div class="p-gutter-xs rounded-sm bg-surface-subtle border border-outline font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Khmer Brief.docx</div>
+                    </div>
+                    <div class="p-gutter-xs rounded-sm bg-primary-tint text-on-primary-tint text-center font-label text-label-sm" data-design-text-token="label-sm">
+                      Search &amp; Filter
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: WIN CLEAN Cambodia -->
+          <article class="bg-surface-card border border-outline rounded-lg p-gutter-xl shadow-[0_12px_32px_-12px_rgba(15,23,42,0.08)] flex flex-col gap-gutter-xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+              <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+                <span class="inline-flex self-start items-center px-gutter-md py-gutter-xs rounded-full bg-primary-tint text-on-primary-tint">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Multilingual Corporate Website</span>
+                </span>
+                <h3 class="font-headline text-headline-lg-mobile md:text-headline-md text-on-surface" data-design-text-token="headline-md">
+                  WIN CLEAN Cambodia · Multilingual Corporate Website
+                </h3>
+                <p class="font-body text-body-md text-muted-slate text-pretty" data-design-text-token="body-md">
+                  The website helps building managers in Phnom Penh explore cleaning and security services and request a quote.
+                </p>
+                <div class="border-t border-outline pt-gutter-md flex flex-col gap-gutter-xs">
+                  <h4 class="font-label text-label-md text-on-surface" data-design-text-token="label-md">My contribution</h4>
+                  <p class="font-body text-body-sm text-muted-slate text-pretty" data-design-text-token="body-sm">
+                    Explored logo directions, designed responsive homepage, service, and quote layouts, and refined spacing and hierarchy after design reviews. Worked on the Khmer version, cards, and social media banners.
+                  </p>
+                </div>
+                <div class="pt-gutter-sm">
+                  <a href="../win-clean-case-study/WinCleanCaseStudy.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">View Case Study</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Wide Visual Area: Desktop Homepage + Mobile Screen with Khmer -->
+              <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-stretch">
+                <div class="md:col-span-8 bg-surface-subtle border border-outline rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md">
+                  <div class="flex items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-sm">
+                    <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Desktop Homepage (EN / KM)</span>
+                    <span class="font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">Placeholder · Asset Pending</span>
+                  </div>
+                  <div class="bg-surface-card border border-outline rounded-sm p-gutter-md flex flex-col gap-gutter-md">
+                    <div class="flex items-center justify-between border-b border-outline pb-gutter-sm">
+                      <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">WIN CLEAN</span>
+                      <div class="flex items-center gap-gutter-sm">
+                        <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">EN</span>
+                        <span class="font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">|</span>
+                        <span lang="km" class="font-title text-khmer-body text-muted-slate" data-design-text-token="khmer-body">ខ្មែរ</span>
+                      </div>
+                    </div>
+                    <div class="flex flex-col gap-gutter-xs">
+                      <p lang="km" class="font-title text-khmer-title text-on-surface" data-design-text-token="khmer-title">
+                        សេវាកម្មសម្អាត និងសន្តិសុខសម្រាប់អគារនៅភ្នំពេញ
+                      </p>
+                      <p class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">
+                        Commercial cleaning &amp; building security services with a direct quote request flow.
+                      </p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-gutter-sm">
+                      <div class="p-gutter-sm rounded-sm bg-surface-subtle border border-outline font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Cleaning Services</div>
+                      <div class="p-gutter-sm rounded-sm bg-surface-subtle border border-outline font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Security Services</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="md:col-span-4 bg-surface-subtle border border-outline rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs border-b border-outline pb-gutter-sm">
+                    <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Mobile Quote Screen</span>
+                    <span class="font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">Placeholder · Asset Pending</span>
+                  </div>
+                  <div class="bg-surface-card border border-outline rounded-sm p-gutter-sm flex-1 flex flex-col justify-between gap-gutter-sm">
+                    <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Request a Quote</span>
+                    <div class="flex flex-col gap-gutter-xs">
+                      <div class="p-gutter-xs rounded-sm bg-surface-subtle border border-outline font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">Building Type</div>
+                      <div class="p-gutter-xs rounded-sm bg-surface-subtle border border-outline font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">Service Scope</div>
+                    </div>
+                    <div class="p-gutter-xs rounded-sm bg-primary text-on-primary text-center font-label text-label-sm" data-design-text-token="label-sm">
+                      Send Quote Request
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- About & Skills -->
+      <section id="about-skills" class="border-b border-outline">
+        <div class="max-w-[1280px] mx-auto px-gutter-xl py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              About &amp; Skills
+            </h2>
+            <p class="font-body text-body-lg text-muted-slate max-w-prose text-pretty" data-design-text-token="body-lg">
+              My web programming background at Passerelles Numériques Cambodia directly informs my UI/UX work—from mapping user flows and building interactive Figma prototypes to structuring responsive layouts that developers can implement cleanly.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+            <div class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">UI/UX Design</h3>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-subtle border border-outline font-label text-label-md text-on-surface-subtle" data-design-text-token="label-md">Figma</span>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-subtle border border-outline font-label text-label-md text-on-surface-subtle" data-design-text-token="label-md">Wireframes</span>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-subtle border border-outline font-label text-label-md text-on-surface-subtle" data-design-text-token="label-md">User Flows</span>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-subtle border border-outline font-label text-label-md text-on-surface-subtle" data-design-text-token="label-md">Prototyping</span>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-subtle border border-outline font-label text-label-md text-on-surface-subtle" data-design-text-token="label-md">Responsive Layouts</span>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-subtle border border-outline font-label text-label-md text-on-surface-subtle" data-design-text-token="label-md">Design Systems</span>
+              </div>
+            </div>
+
+            <div class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Frontend Development</h3>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-subtle border border-outline font-label text-label-md text-on-surface-subtle" data-design-text-token="label-md">HTML</span>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-subtle border border-outline font-label text-label-md text-on-surface-subtle" data-design-text-token="label-md">CSS</span>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-subtle border border-outline font-label text-label-md text-on-surface-subtle" data-design-text-token="label-md">JavaScript</span>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-subtle border border-outline font-label text-label-md text-on-surface-subtle" data-design-text-token="label-md">Tailwind CSS</span>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-subtle border border-outline font-label text-label-md text-on-surface-subtle" data-design-text-token="label-md">React</span>
+              </div>
+            </div>
+
+            <div class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Tools</h3>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-subtle border border-outline font-label text-label-md text-on-surface-subtle" data-design-text-token="label-md">Git</span>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-subtle border border-outline font-label text-label-md text-on-surface-subtle" data-design-text-token="label-md">GitHub</span>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-subtle border border-outline font-label text-label-md text-on-surface-subtle" data-design-text-token="label-md">Vercel</span>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-subtle border border-outline font-label text-label-md text-on-surface-subtle" data-design-text-token="label-md">Postman</span>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-subtle border border-outline font-label text-label-md text-on-surface-subtle" data-design-text-token="label-md">Python</span>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-subtle border border-outline font-label text-label-md text-on-surface-subtle" data-design-text-token="label-md">SQL</span>
+              </div>
+            </div>
+
+            <div class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Collaboration</h3>
+                <div class="flex flex-wrap gap-gutter-sm">
+                  <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-subtle border border-outline font-label text-label-md text-on-surface-subtle" data-design-text-token="label-md">QA</span>
+                  <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-subtle border border-outline font-label text-label-md text-on-surface-subtle" data-design-text-token="label-md">Design Reviews</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-sm border-t border-outline pt-gutter-sm">
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Languages</h3>
+                <div class="flex flex-wrap gap-gutter-sm">
+                  <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-subtle border border-outline font-label text-label-md text-on-surface-subtle" data-design-text-token="label-md">Khmer (Native)</span>
+                  <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-subtle border border-outline font-label text-label-md text-on-surface-subtle" data-design-text-token="label-md">English (B2)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selected School Projects -->
+      <section id="projects" class="border-b border-outline">
+        <div class="max-w-[1280px] mx-auto px-gutter-xl py-section-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-prose">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Selected School Projects
+            </h2>
+            <p class="font-body text-body-md text-muted-slate text-pretty" data-design-text-token="body-md">
+              Coursework, hackathons, and frontend builds completed at Passerelles Numériques Cambodia.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card text-on-surface-card border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 hover:border-outline-strong transition-transform duration-card-lift ease-card-lift">
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface-card">Komrong Trip Booking · VC1</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Helped design the booking flow and worked on development and QA.</p>
+              </div>
+              <footer class="flex flex-wrap items-center gap-gutter-xs pt-gutter-sm border-t border-outline">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-muted-slate">Figma</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-muted-slate">JavaScript</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-muted-slate">QA</span>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card text-on-surface-card border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 hover:border-outline-strong transition-transform duration-card-lift ease-card-lift">
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface-card">Cornerstone Coffee Co.</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Built and deployed a responsive coffee shop website.</p>
+              </div>
+              <footer class="flex flex-wrap items-center gap-gutter-xs pt-gutter-sm border-t border-outline">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-muted-slate">HTML</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-muted-slate">CSS</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-muted-slate">Vercel</span>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card text-on-surface-card border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 hover:border-outline-strong transition-transform duration-card-lift ease-card-lift">
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface-card">CBC Hackathon</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Helped design a chatbot prototype for a financial problem.</p>
+              </div>
+              <footer class="flex flex-wrap items-center gap-gutter-xs pt-gutter-sm border-t border-outline">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-muted-slate">Figma</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-muted-slate">User Flows</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-muted-slate">Prototyping</span>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card text-on-surface-card border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 hover:border-outline-strong transition-transform duration-card-lift ease-card-lift">
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface-card">Fashion Shop</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Built a responsive storefront using React components.</p>
+              </div>
+              <footer class="flex flex-wrap items-center gap-gutter-xs pt-gutter-sm border-t border-outline">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-muted-slate">React</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-muted-slate">Tailwind CSS</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-muted-slate">JavaScript</span>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card text-on-surface-card border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 hover:border-outline-strong transition-transform duration-card-lift ease-card-lift">
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface-card">Student Performance Predictor</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Explored patterns in academic performance data.</p>
+              </div>
+              <footer class="flex flex-wrap items-center gap-gutter-xs pt-gutter-sm border-t border-outline">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-muted-slate">Python</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-muted-slate">SQL</span>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card text-on-surface-card border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 hover:border-outline-strong transition-transform duration-card-lift ease-card-lift">
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface-card">Rice Type Classification</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Explored how computer vision can classify rice grains.</p>
+              </div>
+              <footer class="flex flex-wrap items-center gap-gutter-xs pt-gutter-sm border-t border-outline">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-muted-slate">Python</span>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card text-on-surface-card border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 hover:border-outline-strong transition-transform duration-card-lift ease-card-lift">
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface-card">Skincare E-commerce</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Designed a storefront concept for skincare products.</p>
+              </div>
+              <footer class="flex flex-wrap items-center gap-gutter-xs pt-gutter-sm border-t border-outline">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-muted-slate">Figma</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-muted-slate">Wireframes</span>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card text-on-surface-card border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 hover:border-outline-strong transition-transform duration-card-lift ease-card-lift">
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface-card">Smartwatch Website</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Built a frontend product landing page.</p>
+              </div>
+              <footer class="flex flex-wrap items-center gap-gutter-xs pt-gutter-sm border-t border-outline">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-muted-slate">HTML</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-muted-slate">CSS</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-muted-slate">JavaScript</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience and Education -->
+      <section id="experience">
+        <div class="max-w-[1280px] mx-auto px-gutter-xl py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Experience &amp; Education
+            </h2>
+            <p class="font-body text-body-md text-muted-slate text-pretty" data-design-text-token="body-md">
+              Timeline of industry internship and academic foundation in Phnom Penh.
+            </p>
+          </div>
+
+          <div class="lg:col-span-8 flex flex-col gap-gutter-lg border-l border-outline-strong pl-gutter-xl">
+            <!-- Internship (Strongest Visual Emphasis) -->
+            <article class="relative bg-surface-card border border-primary rounded-lg p-gutter-xl shadow-[0_12px_32px_-12px_rgba(15,23,42,0.08)] flex flex-col gap-gutter-sm">
+              <span class="absolute -left-[41px] top-8 w-4 h-4 rounded-full bg-primary border-4 border-surface" aria-hidden="true"></span>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm" data-design-text-token="label-sm">Internship</span>
+                <span class="font-label text-label-md text-muted-slate tabular-nums" data-design-text-token="label-md">3 August–3 December 2026 · Phnom Penh</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                SKAI Technology · UI/UX Design Intern
+              </h3>
+              <p class="font-body text-body-md text-muted-slate max-w-prose text-pretty" data-design-text-token="body-md">
+                Created responsive Figma designs, mapped user flows, participated in design reviews, and supported QA across product and client builds—alongside additional contributions to Fura Habitech, ABA, and MISO.
+              </p>
+            </article>
+
+            <!-- Education 1 -->
+            <article class="relative bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="absolute -left-[39px] top-7 w-3 h-3 rounded-full bg-outline-strong border-2 border-surface" aria-hidden="true"></span>
+              <span class="font-label text-label-md text-muted-slate tabular-nums" data-design-text-token="label-md">2025–2026</span>
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">
+                Passerelles Numériques Cambodia · Associate Degree in Development
+              </h3>
+            </article>
+
+            <!-- Education 2 -->
+            <article class="relative bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="absolute -left-[39px] top-7 w-3 h-3 rounded-full bg-outline-strong border-2 border-surface" aria-hidden="true"></span>
+              <span class="font-label text-label-md text-muted-slate tabular-nums" data-design-text-token="label-md">2022–2024</span>
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">
+                Khnar Sandai High School · Baccalaureate II
+              </h3>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="bg-navy text-on-navy">
+        <div class="max-w-[1280px] mx-auto px-gutter-xl py-section-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md max-w-prose">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-navy text-balance" data-design-text-token="headline-lg">
+              Let’s Work Together.
+            </h2>
+            <p class="font-body text-body-lg text-navy-muted text-pretty" data-design-text-token="body-lg">
+              I’m open to UI/UX design and frontend development opportunities, internships, and collaborative projects.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="mailto:darika.kim@student.passerellesnumeriques.org" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-navy focus-visible:ring-offset-2 focus-visible:ring-offset-navy transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Send Me an Email</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/darika-kim" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded border border-outline-strong text-on-navy hover:bg-surface-card hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-navy transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">LinkedIn</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+
+          <p class="font-body text-body-sm text-navy-muted break-all" data-design-text-token="body-sm">
+            darika.kim@student.passerellesnumeriques.org
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy text-on-navy border-t border-muted-slate">
+      <div class="max-w-[1280px] mx-auto px-gutter-xl py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-headline text-headline-sm text-on-navy" data-design-text-token="headline-sm">Darika Kim</span>
+          <span class="font-body text-body-sm text-navy-muted" data-design-text-token="body-sm">UI/UX Designer &amp; Frontend Developer</span>
+        </div>
+
+        <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="#home" class="font-label text-label-md text-navy-muted hover:text-on-navy"><span data-design-text-token="label-md">Home</span></a>
+          <a href="#about-skills" class="font-label text-label-md text-navy-muted hover:text-on-navy"><span data-design-text-token="label-md">About &amp; Skills</span></a>
+          <a href="#featured-work" class="font-label text-label-md text-navy-muted hover:text-on-navy"><span data-design-text-token="label-md">Projects</span></a>
+          <a href="#experience" class="font-label text-label-md text-navy-muted hover:text-on-navy"><span data-design-text-token="label-md">Experience</span></a>
+          <a href="#contact" class="font-label text-label-md text-navy-muted hover:text-on-navy"><span data-design-text-token="label-md">Contact</span></a>
+        </nav>
+
+        <span class="font-body text-body-sm text-navy-muted tabular-nums" data-design-text-token="body-sm">© 2026 Darika Kim</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('mobile-menu-toggle');
+      const panel = document.getElementById('mobile-nav-panel');
+      if (!btn || !panel) return;
+      btn.addEventListener('click', function () {
+        const isOpen = !panel.hidden;
+        panel.hidden = isOpen;
+        btn.setAttribute('aria-expanded', String(!isOpen));
+      });
+    })();
+  </script>
+
+
+</body></html>

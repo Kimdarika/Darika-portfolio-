@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --surface: #F8FAFC;
+  --on-surface: #0F172A;
+  --surface-card: #FFFFFF;
+  --on-surface-card: #0F172A;
+  --surface-subtle: #F1F5F9;
+  --on-surface-subtle: #0F172A;
+  --muted-slate: #475569;
+  --primary: #2563EB;
+  --on-primary: #FFFFFF;
+  --primary-hover: #1D4ED8;
+  --on-primary-hover: #FFFFFF;
+  --primary-tint: #EEF0FF;
+  --on-primary-tint: #002A78;
+  --navy: #0F172A;
+  --on-navy: #F8FAFC;
+  --navy-muted: #94A3B8;
+  --outline: #E2E8F0;
+  --outline-strong: #CBD5E1;
+  --success: #15803D;
+  --on-success: #FFFFFF;
+  --success-tint: #DCFCE7;
+  --on-success-tint: #14532D;
+  --error: #BA1A1A;
+  --on-error: #FFFFFF;
+  --error-tint: #FFEDEA;
+  --on-error-tint: #690005;
+  --card-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08);
+}
+
+.dark {
+  --surface: #0B1120;
+  --on-surface: #F1F5F9;
+  --surface-card: #111A2E;
+  --on-surface-card: #F1F5F9;
+  --surface-subtle: #18233C;
+  --on-surface-subtle: #E2E8F0;
+  --muted-slate: #94A3B8;
+  --primary: #3B82F6;
+  --on-primary: #FFFFFF;
+  --primary-hover: #2563EB;
+  --on-primary-hover: #FFFFFF;
+  --primary-tint: #172554;
+  --on-primary-tint: #BFDBFE;
+  --navy: #060A14;
+  --on-navy: #F8FAFC;
+  --navy-muted: #94A3B8;
+  --outline: #1E293B;
+  --outline-strong: #334155;
+  --success: #22C55E;
+  --on-success: #052E16;
+  --success-tint: #052E16;
+  --on-success-tint: #86EFAC;
+  --error: #F87171;
+  --on-error: #450A0A;
+  --error-tint: #450A0A;
+  --on-error-tint: #FECACA;
+  --card-shadow: 0 16px 36px -14px rgba(2, 6, 23, 0.55);
+}
+
+@theme inline {
+  --color-off-white: #F8FAFC;
+  --color-deep-navy: #0F172A;
+  --color-royal-blue: #2563EB;
+  --color-muted-slate: var(--muted-slate);
+  --color-surface: var(--surface);
+  --color-on-surface: var(--on-surface);
+  --color-surface-card: var(--surface-card);
+  --color-on-surface-card: var(--on-surface-card);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-on-surface-subtle: var(--on-surface-subtle);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary-hover: var(--on-primary-hover);
+  --color-primary-tint: var(--primary-tint);
+  --color-on-primary-tint: var(--on-primary-tint);
+  --color-navy: var(--navy);
+  --color-on-navy: var(--on-navy);
+  --color-navy-muted: var(--navy-muted);
+  --color-outline: var(--outline);
+  --color-outline-strong: var(--outline-strong);
+  --color-success: var(--success);
+  --color-on-success: var(--on-success);
+  --color-success-tint: var(--success-tint);
+  --color-on-success-tint: var(--on-success-tint);
+  --color-error: var(--error);
+  --color-on-error: var(--on-error);
+  --color-error-tint: var(--error-tint);
+  --color-on-error-tint: var(--on-error-tint);
+
+  --font-display: "Manrope", sans-serif;
+  --font-headline: "Manrope", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-label: "DM Sans", sans-serif;
+  --font-khmer: "Noto Sans Khmer", sans-serif;
+
+  --shadow-card: var(--card-shadow);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  html[lang="km"] body,
+  html[lang="km"] .font-display,
+  html[lang="km"] .font-headline,
+  html[lang="km"] .font-body,
+  html[lang="km"] .font-label {
+    font-family: "Noto Sans Khmer", "DM Sans", sans-serif;
+  }
+
+  body {
+    transition: background-color 200ms ease-out, color 200ms ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@keyframes marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-rtl {
+  animation: marquee-rtl 24s linear infinite;
+  will-change: transform;
+}
+
+.group\/marquee:hover .animate-marquee-rtl {
+  animation-play-state: paused;
+}
+
