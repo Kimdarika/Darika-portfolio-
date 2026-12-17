@@ -16,6 +16,8 @@ import { SchoolProjectModal } from '../components/SchoolProjectModal';
 import { ProfileCard3D } from '../components/ProfileCard3D';
 import { TechLogoMarquee } from '../components/TechLogoMarquee';
 import { HeroSpaceBackdrop } from '../components/HeroSpaceBackdrop';
+import { ContactSpaceBackdrop } from '../components/ContactSpaceBackdrop';
+import { TypewriterHeading } from '../components/TypewriterHeading';
 
 interface PortfolioHomeProps {
   onOpenCaseStudy: (view: Exclude<RouteView, 'home'>) => void;
@@ -61,7 +63,10 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
   return (
     <>
       {/* Hero */}
-      <section id="home" className="relative overflow-hidden border-b border-outline bg-[#020511]">
+      <section
+        id="home"
+        className="relative overflow-hidden border-b border-outline bg-white dark:bg-[#020511] transition-colors duration-200"
+      >
         <HeroSpaceBackdrop />
 
         <div className="relative z-10 max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-[84px] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -75,7 +80,7 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
-                    className="font-label text-[13px] md:text-[15px] leading-[20px] font-semibold text-[#7DD3FC]"
+                    className="font-label text-[13px] md:text-[15px] leading-[20px] font-semibold text-primary dark:text-[#7DD3FC]"
                   >
                     {t.hero.roles[roleIndex]}
                   </motion.p>
@@ -85,7 +90,7 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
               <h1
                 key={`headline-${lang}`}
                 aria-label={t.hero.headlineAria}
-                className="font-display text-[32px] leading-[42px] tracking-[-0.6px] md:text-[54px] md:leading-[66px] md:tracking-[-1.1px] font-bold text-white text-balance flex flex-wrap items-center gap-x-3 md:gap-x-4"
+                className="font-display text-[32px] leading-[42px] tracking-[-0.6px] md:text-[54px] md:leading-[66px] md:tracking-[-1.1px] font-bold text-on-surface dark:text-white text-balance flex flex-wrap items-center gap-x-3 md:gap-x-4"
               >
                 {t.hero.headlineWords.map((word, wordIndex) => {
                   const isName =
@@ -131,7 +136,7 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
                               },
                         }}
                         className={`inline-block cursor-default select-none font-khmer ${
-                          isName ? 'text-[#60A5FA]' : 'text-white'
+                          isName ? 'text-primary dark:text-[#60A5FA]' : 'text-on-surface dark:text-white'
                         }`}
                       >
                         {word}
@@ -159,7 +164,7 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
                             }
                       }
                       className={`inline-flex items-baseline ${
-                        isName ? 'text-[#60A5FA]' : 'text-white'
+                        isName ? 'text-primary dark:text-[#60A5FA]' : 'text-on-surface dark:text-white'
                       }`}
                     >
                       {Array.from(word).map((char, charIndex) => (
@@ -177,7 +182,6 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
                               : {
                                   y: -6,
                                   scale: 1.12,
-                                  color: isName ? '#FFFFFF' : '#7DD3FC',
                                   transition: {
                                     type: 'spring',
                                     stiffness: 420,
@@ -191,7 +195,11 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
                             damping: 20,
                             delay: (charOffset + charIndex) * 0.035,
                           }}
-                          className="inline-block cursor-default select-none"
+                          className={`inline-block cursor-default select-none transition-colors duration-150 ${
+                            isName
+                              ? 'hover:text-primary-hover dark:hover:text-white'
+                              : 'hover:text-primary dark:hover:text-[#7DD3FC]'
+                          }`}
                         >
                           {char}
                         </motion.span>
@@ -210,7 +218,7 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
                       repeat: Infinity,
                       times: [0, 0.49, 0.5, 1],
                     }}
-                    className="inline-block w-[3px] md:w-[4px] h-[0.82em] bg-[#7DD3FC] rounded-full -ml-1.5 md:-ml-2"
+                    className="inline-block w-[3px] md:w-[4px] h-[0.82em] bg-primary dark:bg-[#7DD3FC] rounded-full -ml-1.5 md:-ml-2"
                   />
                 )}
               </h1>
@@ -220,13 +228,13 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.24, ease: EASE_OUT_EXPO }}
-              className="font-body text-[16px] leading-[28px] md:text-[18px] md:leading-[30px] text-slate-300 max-w-prose text-pretty"
+              className="font-body text-[16px] leading-[28px] md:text-[18px] md:leading-[30px] text-muted-slate dark:text-slate-300 max-w-prose text-pretty"
             >
               {t.hero.bioPrefix}
               <button
                 type="button"
                 onClick={() => onOpenCaseStudy('sorya-ai')}
-                className="font-semibold text-white hover:text-[#7DD3FC] transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7DD3FC] rounded-sm"
+                className="font-semibold text-on-surface hover:text-primary dark:text-white dark:hover:text-[#7DD3FC] transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-[#7DD3FC] rounded-sm"
               >
                 Sorya AI
               </button>
@@ -234,7 +242,7 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
               <button
                 type="button"
                 onClick={() => onOpenCaseStudy('aba')}
-                className="font-semibold text-white hover:text-[#7DD3FC] transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7DD3FC] rounded-sm"
+                className="font-semibold text-on-surface hover:text-primary dark:text-white dark:hover:text-[#7DD3FC] transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-[#7DD3FC] rounded-sm"
               >
                 ABA
               </button>
@@ -242,7 +250,7 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
               <button
                 type="button"
                 onClick={() => onOpenCaseStudy('fura-habitech')}
-                className="font-semibold text-white hover:text-[#7DD3FC] transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7DD3FC] rounded-sm"
+                className="font-semibold text-on-surface hover:text-primary dark:text-white dark:hover:text-[#7DD3FC] transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-[#7DD3FC] rounded-sm"
               >
                 Fura Habitech
               </button>
@@ -250,7 +258,7 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
               <button
                 type="button"
                 onClick={() => onOpenCaseStudy('win-clean')}
-                className="font-semibold text-white hover:text-[#7DD3FC] transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7DD3FC] rounded-sm"
+                className="font-semibold text-on-surface hover:text-primary dark:text-white dark:hover:text-[#7DD3FC] transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-[#7DD3FC] rounded-sm"
               >
                 WIN CLEAN Cambodia
               </button>
@@ -268,7 +276,7 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.97 }}
                 transition={{ duration: 0.16, ease: EASE_OUT_EXPO }}
-                className="group relative overflow-hidden inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-[8px] bg-primary text-on-primary hover:bg-primary-hover font-label text-[15px] leading-[20px] font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7DD3FC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#040814] transition-colors duration-150 ease-out shadow-sm"
+                className="group relative overflow-hidden inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-[8px] bg-primary text-on-primary hover:bg-primary-hover font-label text-[15px] leading-[20px] font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-[#7DD3FC] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#040814] transition-colors duration-150 ease-out shadow-sm"
               >
                 <span
                   aria-hidden="true"
@@ -286,10 +294,10 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.97 }}
                 transition={{ duration: 0.16, ease: EASE_OUT_EXPO }}
-                className="group inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-[8px] bg-[#0F172A]/75 text-white border border-white/25 hover:bg-[#1E293B]/90 hover:border-white/45 font-label text-[15px] leading-[20px] font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7DD3FC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#040814] transition-colors duration-150 ease-out"
+                className="group inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-[8px] bg-surface-card text-on-surface border border-outline-strong hover:bg-surface-subtle hover:border-primary/40 dark:bg-[#0F172A]/75 dark:text-white dark:border-white/25 dark:hover:bg-[#1E293B]/90 dark:hover:border-white/45 font-label text-[15px] leading-[20px] font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-[#7DD3FC] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#040814] transition-colors duration-150 ease-out"
               >
                 <Mail
-                  className="w-[16px] h-[16px] text-[#7DD3FC] transition-transform duration-150 group-hover:-rotate-6"
+                  className="w-[16px] h-[16px] text-primary dark:text-[#7DD3FC] transition-transform duration-150 group-hover:-rotate-6"
                   aria-hidden="true"
                 />
                 <span>{t.hero.getInTouch}</span>
@@ -694,19 +702,27 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
       </section>
 
       {/* Contact */}
-      <section id="contact" className="bg-navy text-on-navy border-t border-outline">
+      <section
+        id="contact"
+        className="relative overflow-hidden bg-white text-on-surface dark:bg-[#020511] dark:text-white border-t border-outline transition-colors duration-200"
+      >
+        <ContactSpaceBackdrop />
+
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
-          className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-[88px] flex flex-col gap-6"
+          className="relative z-10 max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-[88px] flex flex-col gap-6"
         >
           <div className="flex flex-col gap-4 max-w-prose">
-            <h2 className="font-headline text-[28px] leading-[36px] tracking-[-0.4px] md:text-[36px] md:leading-[46px] md:tracking-[-0.7px] font-bold text-on-navy text-balance">
-              {t.contact.heading}
-            </h2>
-            <p className="font-body text-[16px] leading-[26px] md:text-[18px] md:leading-[29px] text-navy-muted text-pretty">
+            <TypewriterHeading
+              text={t.contact.heading}
+              accentWord={lang === 'en' ? 'Together.' : 'ជាមួយគ្នា។'}
+              lang={lang}
+              className="font-headline text-[28px] leading-[36px] tracking-[-0.4px] md:text-[36px] md:leading-[46px] md:tracking-[-0.7px] font-bold text-on-surface dark:text-white text-balance"
+            />
+            <p className="font-body text-[16px] leading-[26px] md:text-[18px] md:leading-[29px] text-muted-slate dark:text-slate-300 text-pretty">
               {t.contact.subtitle}
             </p>
           </div>
@@ -717,7 +733,7 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.98 }}
               transition={{ duration: 0.15, ease: EASE_OUT_EXPO }}
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-[8px] bg-primary text-on-primary hover:bg-primary-hover font-label text-[15px] leading-[20px] font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-navy focus-visible:ring-offset-2 focus-visible:ring-offset-navy transition-colors duration-150 ease-out"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-[8px] bg-primary text-on-primary hover:bg-primary-hover font-label text-[15px] leading-[20px] font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-[#7DD3FC] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#020511] transition-colors duration-150 ease-out"
             >
               {t.contact.sendEmail}
             </motion.a>
@@ -729,7 +745,7 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.98 }}
               transition={{ duration: 0.15, ease: EASE_OUT_EXPO }}
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-[8px] border border-outline-strong text-on-navy hover:bg-surface-card hover:text-on-surface font-label text-[15px] leading-[20px] font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-navy transition-colors duration-150 ease-out"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-[8px] bg-surface-card text-on-surface border border-outline-strong hover:bg-surface-subtle hover:border-primary/40 dark:bg-[#0F172A]/75 dark:text-white dark:border-white/25 dark:hover:bg-[#1E293B]/90 dark:hover:border-white/45 font-label text-[15px] leading-[20px] font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-[#7DD3FC] transition-colors duration-150 ease-out"
             >
               <span>{t.contact.linkedin}</span>
               <ExternalLink className="w-[18px] h-[18px]" aria-hidden="true" />
@@ -741,12 +757,12 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.98 }}
               transition={{ duration: 0.15, ease: EASE_OUT_EXPO }}
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-[8px] border border-muted-slate/40 text-navy-muted hover:text-on-navy hover:border-navy-muted font-label text-[14px] leading-[20px] font-medium whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-navy transition-colors duration-150 ease-out"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-[8px] border border-outline-strong text-muted-slate hover:text-on-surface hover:bg-surface-subtle dark:border-white/20 dark:text-slate-300 dark:hover:text-white dark:hover:border-white/40 dark:hover:bg-[#0F172A]/60 font-label text-[14px] leading-[20px] font-medium whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-[#7DD3FC] transition-colors duration-150 ease-out"
             >
               {emailCopied ? (
                 <>
-                  <Check className="w-4 h-4 text-success-tint" aria-hidden="true" />
-                  <span className="text-on-navy">{t.contact.emailCopied}</span>
+                  <Check className="w-4 h-4 text-success dark:text-[#4ADE80]" aria-hidden="true" />
+                  <span className="text-on-surface dark:text-white">{t.contact.emailCopied}</span>
                 </>
               ) : (
                 <>
@@ -757,7 +773,7 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
             </motion.button>
           </div>
 
-          <p className="font-body text-[14px] leading-[21px] text-navy-muted break-all">
+          <p className="font-body text-[14px] leading-[21px] text-muted-slate dark:text-slate-300 break-all">
             {PORTFOLIO_EMAIL}
           </p>
         </motion.div>

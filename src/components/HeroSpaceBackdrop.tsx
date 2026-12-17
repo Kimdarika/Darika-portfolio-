@@ -43,7 +43,7 @@ export const HeroSpaceBackdrop: React.FC = () => {
     <div
       aria-hidden="true"
       style={{ perspective: 1200 }}
-      className="pointer-events-none select-none absolute inset-0 overflow-hidden bg-[#020511]"
+      className="pointer-events-none select-none hidden dark:block absolute inset-0 overflow-hidden bg-[#020511]"
     >
       <motion.div
         style={

@@ -43,6 +43,27 @@ const TECH_LOGOS: TechItem[] = [
     ),
   },
   {
+    id: 'capcut',
+    name: 'CapCut',
+    logo: (
+      <svg viewBox="0 0 24 24" className="w-6 h-6 shrink-0" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5" fill="#111827" />
+        <path
+          d="M6.6 8.3C6.6 7.75 7.05 7.3 7.6 7.3H12.95L16.85 11.2L14.2 12L16.85 12.8L12.95 16.7H7.6C7.05 16.7 6.6 16.25 6.6 15.7V14.2L10.75 12L6.6 9.8V8.3Z"
+          fill="#FFFFFF"
+        />
+        <path
+          d="M14.3 9.05L17.4 7.5V16.5L14.3 14.95"
+          stroke="#FFFFFF"
+          strokeWidth="1.65"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          fill="none"
+        />
+      </svg>
+    ),
+  },
+  {
     id: 'html',
     name: 'HTML',
     logo: (
@@ -126,6 +147,90 @@ const TECH_LOGOS: TechItem[] = [
       </svg>
     ),
   },
+  {
+    id: 'git',
+    name: 'Git',
+    logo: (
+      <svg viewBox="0 0 24 24" className="w-6 h-6 shrink-0" aria-hidden="true">
+        <path
+          d="M21.4 11.1L12.9 2.6C12.4 2.1 11.6 2.1 11.1 2.6L9.3 4.4L11.5 6.6C12 6.4 12.6 6.5 13 6.9C13.4 7.3 13.5 7.9 13.3 8.4L15.5 10.6C16 10.4 16.6 10.5 17 10.9C17.6 11.5 17.6 12.4 17 13C16.4 13.6 15.5 13.6 14.9 13C14.5 12.6 14.4 11.9 14.6 11.4L12.6 9.4V14.7C12.8 14.8 12.9 14.9 13 15C13.6 15.6 13.6 16.5 13 17.1C12.4 17.7 11.5 17.7 10.9 17.1C10.3 16.5 10.3 15.6 10.9 15C11.1 14.8 11.3 14.7 11.5 14.6V9.3C11.3 9.2 11.1 9.1 10.9 8.9C10.5 8.5 10.4 7.8 10.6 7.3L8.4 5.2L2.6 11.1C2.1 11.6 2.1 12.4 2.6 12.9L11.1 21.4C11.6 21.9 12.4 21.9 12.9 21.4L21.4 12.9C21.9 12.4 21.9 11.6 21.4 11.1Z"
+          fill="#F05032"
+        />
+      </svg>
+    ),
+  },
+  {
+    id: 'github',
+    name: 'GitHub',
+    logo: (
+      <svg
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        className="w-6 h-6 shrink-0 text-on-surface"
+        aria-hidden="true"
+      >
+        <path
+          fillRule="evenodd"
+          clipRule="evenodd"
+          d="M12 2C6.475 2 2 6.475 2 12C2 16.425 4.8625 20.1625 8.8375 21.4875C9.3375 21.575 9.525 21.275 9.525 21.0125C9.525 20.775 9.5125 19.9875 9.5125 19.15C7 19.6125 6.35 18.5375 6.15 17.975C6.0375 17.6875 5.55 16.8 5.125 16.5625C4.775 16.375 4.275 15.9125 5.1125 15.9C5.9 15.8875 6.4625 16.625 6.65 16.925C7.55 18.4375 8.9875 18.0125 9.5625 17.75C9.65 17.1 9.9125 16.6625 10.2 16.4125C7.975 16.1625 5.65 15.3 5.65 11.475C5.65 10.3875 6.0375 9.4875 6.675 8.7875C6.575 8.5375 6.225 7.5125 6.775 6.1375C6.775 6.1375 7.6125 5.875 9.525 7.1625C10.325 6.9375 11.175 6.825 12.025 6.825C12.875 6.825 13.725 6.9375 14.525 7.1625C16.4375 5.8625 17.275 6.1375 17.275 6.1375C17.825 7.5125 17.475 8.5375 17.375 8.7875C18.0125 9.4875 18.4 10.375 18.4 11.475C18.4 15.3125 16.0625 16.1625 13.8375 16.4125C14.2 16.725 14.5125 17.325 14.5125 18.2625C14.5125 19.6 14.5 20.675 14.5 21.0125C14.5 21.275 14.6875 21.5875 15.1875 21.4875C19.1375 20.1625 22 16.4125 22 12C22 6.475 17.525 2 12 2Z"
+        />
+      </svg>
+    ),
+  },
+  {
+    id: 'vscode',
+    name: 'VS Code',
+    logo: (
+      <svg viewBox="0 0 24 24" className="w-6 h-6 shrink-0" aria-hidden="true">
+        <path
+          d="M17.55 2.25L9.2 9.88L4.95 6.65L3 7.62V16.38L4.95 17.35L9.2 14.12L17.55 21.75L21 20.08V3.92L17.55 2.25ZM17.45 16.92L11.55 12L17.45 7.08V16.92Z"
+          fill="#007ACC"
+        />
+        <path d="M17.55 2.25L21 3.92V20.08L17.55 21.75V16.92V7.08V2.25Z" fill="#29B6F6" />
+      </svg>
+    ),
+  },
+  {
+    id: 'postman',
+    name: 'Postman',
+    logo: (
+      <svg viewBox="0 0 24 24" className="w-6 h-6 shrink-0" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="#FF6C37" />
+        <path
+          d="M15.85 7.9L10.35 13.4L8.65 11.7L7.35 13L10.35 16L17.15 9.2L15.85 7.9Z"
+          fill="#FFFFFF"
+        />
+        <circle cx="15.4" cy="8.35" r="2.2" fill="#FFFFFF" fillOpacity="0.28" />
+        <path
+          d="M13.6 10.15L16.4 7.35M10.8 12.95L8.2 15.55"
+          stroke="#FFFFFF"
+          strokeWidth="1.45"
+          strokeLinecap="round"
+        />
+      </svg>
+    ),
+  },
+  {
+    id: 'sql',
+    name: 'SQL',
+    logo: (
+      <svg viewBox="0 0 24 24" className="w-6 h-6 shrink-0" aria-hidden="true">
+        <ellipse cx="12" cy="5.5" rx="7.5" ry="2.6" fill="#0284C7" />
+        <path
+          d="M4.5 5.5V10.2C4.5 11.64 7.86 12.8 12 12.8C16.14 12.8 19.5 11.64 19.5 10.2V5.5C19.5 6.94 16.14 8.1 12 8.1C7.86 8.1 4.5 6.94 4.5 5.5Z"
+          fill="#0EA5E9"
+        />
+        <path
+          d="M4.5 10.5V14.6C4.5 16.04 7.86 17.2 12 17.2C16.14 17.2 19.5 16.04 19.5 14.6V10.5C19.5 11.94 16.14 13.1 12 13.1C7.86 13.1 4.5 11.94 4.5 10.5Z"
+          fill="#0284C7"
+        />
+        <path
+          d="M4.5 14.9V18.6C4.5 20.04 7.86 21.2 12 21.2C16.14 21.2 19.5 20.04 19.5 18.6V14.9C19.5 16.34 16.14 17.5 12 17.5C7.86 17.5 4.5 16.34 4.5 14.9Z"
+          fill="#0369A1"
+        />
+      </svg>
+    ),
+  },
 ];
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -154,17 +259,17 @@ export const TechLogoMarquee: React.FC = () => {
           <span className="font-label text-[12px] leading-[16px] uppercase tracking-[0.08em] font-semibold text-muted-slate">
             {labelText}
           </span>
-          <span className="hidden sm:inline font-label text-[12px] leading-[16px] text-muted-slate">
-            Figma · Canva · HTML · CSS · JavaScript · Tailwind CSS · Laravel
+          <span className="hidden xl:inline font-label text-[12px] leading-[16px] text-muted-slate">
+            Figma · Canva · CapCut · HTML · CSS · JavaScript · Tailwind CSS · Laravel · Git · GitHub · VS Code · Postman · SQL
           </span>
         </div>
 
         {shouldReduceMotion ? (
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-4">
             {TECH_LOGOS.map((item) => (
               <div
                 key={item.id}
-                className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-[10px] bg-surface-card border border-outline shadow-sm"
+                className="inline-flex items-center gap-3 px-4 py-2.5 rounded-[10px] bg-surface-card border border-outline-strong/80 shadow-sm"
               >
                 {item.logo}
                 <span className="font-label text-[14px] leading-[20px] font-semibold text-on-surface whitespace-nowrap">
@@ -174,7 +279,7 @@ export const TechLogoMarquee: React.FC = () => {
             ))}
           </div>
         ) : (
-          <div className="group/marquee relative w-full overflow-hidden">
+          <div className="group/marquee relative w-full overflow-hidden py-2.5">
             {/* Soft left & right edge fades */}
             <div
               aria-hidden="true"
@@ -190,12 +295,12 @@ export const TechLogoMarquee: React.FC = () => {
                 <div
                   key={dupIndex}
                   aria-hidden={dupIndex === 1}
-                  className="flex items-center gap-4 pr-4 shrink-0"
+                  className="flex items-center gap-4 md:gap-5 pr-4 md:pr-5 shrink-0"
                 >
                   {trackItems.map((item, idx) => (
                     <div
                       key={`${dupIndex}-${item.id}-${idx}`}
-                      className="inline-flex items-center gap-3 px-4 py-2.5 rounded-[10px] bg-surface-card border border-outline hover:border-outline-strong shadow-sm transition-transform duration-200 hover:-translate-y-0.5 shrink-0"
+                      className="inline-flex items-center gap-3 px-4 py-2.5 rounded-[10px] bg-surface-card border border-outline-strong/80 hover:border-primary/40 shadow-sm transition-all duration-200 hover:-translate-y-0.5 shrink-0"
                     >
                       {item.logo}
                       <span className="font-label text-[14px] leading-[20px] font-semibold text-on-surface whitespace-nowrap">

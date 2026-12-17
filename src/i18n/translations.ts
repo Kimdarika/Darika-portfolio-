@@ -126,7 +126,7 @@ export const TRANSLATIONS = {
         {
           id: 'tools',
           title: 'Tools',
-          items: ['Canva', 'Git', 'GitHub', 'Vercel', 'Postman', 'Python', 'SQL'],
+          items: ['Canva', 'CapCut', 'VS Code', 'Git', 'GitHub', 'Vercel', 'Postman', 'Python', 'SQL'],
         },
       ],
       collaborationTitle: 'Collaboration',
@@ -600,7 +600,7 @@ export const TRANSLATIONS = {
         {
           id: 'tools',
           title: 'ឧបករណ៍',
-          items: ['Canva', 'Git', 'GitHub', 'Vercel', 'Postman', 'Python', 'SQL'],
+          items: ['Canva', 'CapCut', 'VS Code', 'Git', 'GitHub', 'Vercel', 'Postman', 'Python', 'SQL'],
         },
       ],
       collaborationTitle: 'ការសហការ',

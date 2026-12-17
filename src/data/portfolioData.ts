@@ -41,7 +41,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: 'tools',
     title: 'Tools',
-    items: ['Canva', 'Git', 'GitHub', 'Vercel', 'Postman', 'Python', 'SQL'],
+    items: ['Canva', 'CapCut', 'VS Code', 'Git', 'GitHub', 'Vercel', 'Postman', 'Python', 'SQL'],
   },
 ];
 
