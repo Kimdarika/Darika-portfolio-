@@ -1,12 +1,26 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { X, Check, Maximize2, ChevronLeft, ChevronRight } from 'lucide-react';
+import {
+  X,
+  Check,
+  Maximize2,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Play,
+} from 'lucide-react';
 import { LocalizedProject, getTranslations } from '../i18n/translations';
 import { useLanguage } from '../i18n/LanguageContext';
 
 interface SchoolProjectModalProps {
   project: LocalizedProject | null;
   onClose: () => void;
+}
+
+interface ModalMediaItem {
+  type: 'video' | 'image';
+  src: string;
+  alt: string;
 }
 
 export const SchoolProjectModal: React.FC<SchoolProjectModalProps> = ({
@@ -18,15 +32,28 @@ export const SchoolProjectModal: React.FC<SchoolProjectModalProps> = ({
   const [activeIndex, setActiveIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
-  const photos = useMemo(() => {
+  const mediaItems = useMemo<ModalMediaItem[]>(() => {
     if (!project) return [];
+    const items: ModalMediaItem[] = [];
+    if (project.video) {
+      items.push({
+        type: 'video',
+        src: project.video,
+        alt: project.videoAlt ?? project.title,
+      });
+    }
     if (project.gallery && project.gallery.length > 0) {
-      return project.gallery;
+      project.gallery.forEach((img) => {
+        items.push({ type: 'image', src: img.src, alt: img.alt });
+      });
+    } else if (project.image) {
+      items.push({
+        type: 'image',
+        src: project.image,
+        alt: project.imageAlt ?? project.title,
+      });
     }
-    if (project.image) {
-      return [{ src: project.image, alt: project.imageAlt ?? project.title }];
-    }
-    return [];
+    return items;
   }, [project]);
 
   useEffect(() => {
@@ -34,16 +61,16 @@ export const SchoolProjectModal: React.FC<SchoolProjectModalProps> = ({
     setIsLightboxOpen(false);
   }, [project?.id]);
 
-  const activePhoto = photos[activeIndex] ?? photos[0] ?? null;
+  const activeMedia = mediaItems[activeIndex] ?? mediaItems[0] ?? null;
 
   const handlePrev = () => {
-    if (photos.length <= 1) return;
-    setActiveIndex((prev) => (prev - 1 + photos.length) % photos.length);
+    if (mediaItems.length <= 1) return;
+    setActiveIndex((prev) => (prev - 1 + mediaItems.length) % mediaItems.length);
   };
 
   const handleNext = () => {
-    if (photos.length <= 1) return;
-    setActiveIndex((prev) => (prev + 1) % photos.length);
+    if (mediaItems.length <= 1) return;
+    setActiveIndex((prev) => (prev + 1) % mediaItems.length);
   };
 
   useEffect(() => {
@@ -55,17 +82,17 @@ export const SchoolProjectModal: React.FC<SchoolProjectModalProps> = ({
         } else {
           onClose();
         }
-      } else if (photos.length > 1) {
+      } else if (mediaItems.length > 1) {
         if (e.key === 'ArrowLeft') {
-          setActiveIndex((prev) => (prev - 1 + photos.length) % photos.length);
+          setActiveIndex((prev) => (prev - 1 + mediaItems.length) % mediaItems.length);
         } else if (e.key === 'ArrowRight') {
-          setActiveIndex((prev) => (prev + 1) % photos.length);
+          setActiveIndex((prev) => (prev + 1) % mediaItems.length);
         }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [project, isLightboxOpen, photos.length, onClose]);
+  }, [project, isLightboxOpen, mediaItems.length, onClose]);
 
   return (
     <>
@@ -113,28 +140,42 @@ export const SchoolProjectModal: React.FC<SchoolProjectModalProps> = ({
                 </motion.button>
               </div>
 
-              {activePhoto && (
+              {activeMedia && (
                 <div className="flex flex-col gap-3">
                   <div className="relative group w-full overflow-hidden rounded-[12px] border border-outline bg-surface-subtle">
-                    <button
-                      type="button"
-                      onClick={() => setIsLightboxOpen(true)}
-                      aria-label={t.schoolProjects.modalViewImage}
-                      className="w-full block text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-zoom-in"
-                    >
-                      <img
-                        src={activePhoto.src}
-                        alt={activePhoto.alt}
-                        className="w-full h-auto max-h-[380px] object-contain mx-auto block"
+                    {activeMedia.type === 'video' ? (
+                      <video
+                        key={activeMedia.src}
+                        src={activeMedia.src}
+                        aria-label={activeMedia.alt}
+                        controls
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        className="w-full h-auto max-h-[400px] bg-white object-contain mx-auto block"
                       />
-                    </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setIsLightboxOpen(true)}
+                        aria-label={t.schoolProjects.modalViewImage}
+                        className="w-full block text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-zoom-in"
+                      >
+                        <img
+                          src={activeMedia.src}
+                          alt={activeMedia.alt}
+                          className="w-full h-auto max-h-[380px] object-contain mx-auto block"
+                        />
+                      </button>
+                    )}
 
-                    {photos.length > 1 && (
+                    {mediaItems.length > 1 && (
                       <>
                         <button
                           type="button"
                           onClick={handlePrev}
-                          aria-label="Previous photo"
+                          aria-label="Previous media"
                           className="absolute left-2.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-9 h-9 rounded-full bg-navy/75 text-white hover:bg-primary backdrop-blur-[4px] shadow-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                         >
                           <ChevronLeft className="w-5 h-5" aria-hidden="true" />
@@ -142,7 +183,7 @@ export const SchoolProjectModal: React.FC<SchoolProjectModalProps> = ({
                         <button
                           type="button"
                           onClick={handleNext}
-                          aria-label="Next photo"
+                          aria-label="Next media"
                           className="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-9 h-9 rounded-full bg-navy/75 text-white hover:bg-primary backdrop-blur-[4px] shadow-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                         >
                           <ChevronRight className="w-5 h-5" aria-hidden="true" />
@@ -153,38 +194,81 @@ export const SchoolProjectModal: React.FC<SchoolProjectModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setIsLightboxOpen(true)}
-                      className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-navy/80 text-white font-label text-[12px] font-medium backdrop-blur-[4px] shadow-sm hover:bg-primary transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                      className={`absolute right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-navy/80 text-white font-label text-[12px] font-medium backdrop-blur-[4px] shadow-sm hover:bg-primary transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                        activeMedia.type === 'video' ? 'top-3' : 'bottom-3'
+                      }`}
                     >
                       <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>
-                        {t.schoolProjects.modalViewImage}
-                        {photos.length > 1 ? ` (${activeIndex + 1}/${photos.length})` : ''}
+                        {activeMedia.type === 'video'
+                          ? t.schoolProjects.modalViewVideo
+                          : t.schoolProjects.modalViewImage}
+                        {mediaItems.length > 1 ? ` (${activeIndex + 1}/${mediaItems.length})` : ''}
                       </span>
                     </button>
                   </div>
 
-                  {photos.length > 1 && (
-                    <div className="grid grid-cols-4 gap-2.5">
-                      {photos.map((photo, idx) => {
+                  {mediaItems.length > 1 && (
+                    <div
+                      className={`grid gap-2.5 ${
+                        mediaItems.length === 2
+                          ? 'grid-cols-2'
+                          : mediaItems.length === 3
+                            ? 'grid-cols-3'
+                            : mediaItems.length >= 5
+                              ? 'grid-cols-3 sm:grid-cols-5'
+                              : 'grid-cols-4'
+                      }`}
+                    >
+                      {mediaItems.map((item, idx) => {
                         const isSelected = idx === activeIndex;
                         return (
                           <button
-                            key={photo.src}
+                            key={item.src}
                             type="button"
                             onClick={() => setActiveIndex(idx)}
-                            aria-label={`Photo ${idx + 1}: ${photo.alt}`}
-                            className={`overflow-hidden rounded-[8px] border aspect-[3/2] bg-surface-subtle transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                            aria-label={`Item ${idx + 1}: ${item.alt}`}
+                            className={`relative overflow-hidden rounded-[8px] border transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                              project.imageAspect === 'auto'
+                                ? 'aspect-[16/10] bg-white'
+                                : 'aspect-[3/2] bg-surface-subtle'
+                            } ${
                               isSelected
                                 ? 'border-primary ring-2 ring-primary/40 opacity-100'
                                 : 'border-outline opacity-75 hover:opacity-100 hover:border-outline-strong'
                             }`}
                           >
-                            <img
-                              src={photo.src}
-                              alt=""
-                              aria-hidden="true"
-                              className="w-full h-full object-cover object-top block"
-                            />
+                            {item.type === 'video' ? (
+                              <>
+                                <video
+                                  src={item.src}
+                                  muted
+                                  playsInline
+                                  preload="metadata"
+                                  aria-hidden="true"
+                                  className="w-full h-full object-cover object-center block bg-white"
+                                />
+                                <span
+                                  aria-hidden="true"
+                                  className="absolute inset-0 flex items-center justify-center bg-navy/25"
+                                >
+                                  <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-navy/85 text-white shadow-sm">
+                                    <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+                                  </span>
+                                </span>
+                              </>
+                            ) : (
+                              <img
+                                src={item.src}
+                                alt=""
+                                aria-hidden="true"
+                                className={`w-full h-full block ${
+                                  project.imageAspect === 'auto'
+                                    ? 'object-contain'
+                                    : 'object-cover object-top'
+                                }`}
+                              />
+                            )}
                           </button>
                         );
                       })}
@@ -221,14 +305,28 @@ export const SchoolProjectModal: React.FC<SchoolProjectModalProps> = ({
                 <div className="font-label text-[13px] leading-[18px] font-medium text-muted-slate">
                   {project.tags.join(' · ')}
                 </div>
-                <motion.button
-                  type="button"
-                  onClick={onClose}
-                  whileTap={{ scale: 0.98 }}
-                  className="inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded-[8px] bg-primary text-on-primary hover:bg-primary-hover font-label text-[14px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150"
-                >
-                  {t.schoolProjects.modalClose}
-                </motion.button>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {project.liveUrl && (
+                    <motion.a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      whileTap={{ scale: 0.98 }}
+                      className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-[8px] border border-outline-strong bg-surface-card text-on-surface hover:bg-surface-subtle font-label text-[14px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150"
+                    >
+                      <span>{t.schoolProjects.modalLiveSite}</span>
+                      <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                    </motion.a>
+                  )}
+                  <motion.button
+                    type="button"
+                    onClick={onClose}
+                    whileTap={{ scale: 0.98 }}
+                    className="inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded-[8px] bg-primary text-on-primary hover:bg-primary-hover font-label text-[14px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150"
+                  >
+                    {t.schoolProjects.modalClose}
+                  </motion.button>
+                </div>
               </div>
             </motion.div>
           </motion.div>
@@ -236,11 +334,11 @@ export const SchoolProjectModal: React.FC<SchoolProjectModalProps> = ({
       </AnimatePresence>
 
       <AnimatePresence>
-        {activePhoto && isLightboxOpen && (
+        {isLightboxOpen && activeMedia && (
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label={activePhoto.alt}
+            aria-label={activeMedia.alt}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -257,7 +355,7 @@ export const SchoolProjectModal: React.FC<SchoolProjectModalProps> = ({
               <X className="w-5 h-5" aria-hidden="true" />
             </button>
 
-            {photos.length > 1 && (
+            {mediaItems.length > 1 && (
               <>
                 <button
                   type="button"
@@ -265,7 +363,7 @@ export const SchoolProjectModal: React.FC<SchoolProjectModalProps> = ({
                     e.stopPropagation();
                     handlePrev();
                   }}
-                  aria-label="Previous photo"
+                  aria-label="Previous media"
                   className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/10 text-white hover:bg-white/20 border border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors duration-150"
                 >
                   <ChevronLeft className="w-6 h-6" aria-hidden="true" />
@@ -276,7 +374,7 @@ export const SchoolProjectModal: React.FC<SchoolProjectModalProps> = ({
                     e.stopPropagation();
                     handleNext();
                   }}
-                  aria-label="Next photo"
+                  aria-label="Next media"
                   className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/10 text-white hover:bg-white/20 border border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors duration-150"
                 >
                   <ChevronRight className="w-6 h-6" aria-hidden="true" />
@@ -284,17 +382,35 @@ export const SchoolProjectModal: React.FC<SchoolProjectModalProps> = ({
               </>
             )}
 
-            <motion.img
-              key={activePhoto.src}
-              src={activePhoto.src}
-              alt={activePhoto.alt}
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="max-w-full max-h-[85vh] w-auto h-auto rounded-[12px] shadow-2xl object-contain"
-            />
+            {activeMedia.type === 'video' ? (
+              <motion.video
+                key={activeMedia.src}
+                src={activeMedia.src}
+                aria-label={activeMedia.alt}
+                controls
+                autoPlay
+                loop
+                playsInline
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                onClick={(e) => e.stopPropagation()}
+                className="max-w-full max-h-[88vh] w-auto h-auto rounded-[12px] shadow-2xl bg-white"
+              />
+            ) : (
+              <motion.img
+                key={activeMedia.src}
+                src={activeMedia.src}
+                alt={activeMedia.alt}
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                onClick={(e) => e.stopPropagation()}
+                className="max-w-full max-h-[85vh] w-auto h-auto rounded-[12px] shadow-2xl object-contain"
+              />
+            )}
           </motion.div>
         )}
       </AnimatePresence>

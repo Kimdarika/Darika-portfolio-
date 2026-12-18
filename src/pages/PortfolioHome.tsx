@@ -48,7 +48,11 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
   const visibleProjects =
     projectFilter === 'all'
       ? t.schoolProjects.items
-      : t.schoolProjects.items.filter((project) => project.category === projectFilter);
+      : t.schoolProjects.items.filter((project) =>
+          project.categories
+            ? project.categories.includes(projectFilter)
+            : project.category === projectFilter
+        );
 
   const handleCopyEmail = async () => {
     try {
@@ -585,10 +589,9 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
           <motion.div layout className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
             <AnimatePresence mode="popLayout">
               {visibleProjects.map((project, index) => (
-                <motion.button
+                <motion.article
                   key={project.id}
                   layout
-                  type="button"
                   onClick={() => setSelectedProject(project)}
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -600,19 +603,49 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
                     delay: Math.min(index * 0.03, 0.15),
                     ease: EASE_OUT_EXPO,
                   }}
-                  className="text-left h-full bg-surface-card text-on-surface-card border border-outline rounded-[12px] p-6 flex flex-col justify-between gap-4 hover:border-outline-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 cursor-pointer"
+                  className="text-left h-full overflow-hidden bg-surface-card text-on-surface-card border border-outline rounded-[12px] flex flex-col justify-between hover:border-outline-strong transition-colors duration-150 cursor-pointer"
                 >
-                  <div className="flex flex-col gap-3">
-                    {project.image && (
-                      <div className="w-full overflow-hidden rounded-[8px] border border-outline bg-surface-subtle aspect-[3/2]">
+                  {project.video ? (
+                    <div className="w-full overflow-hidden border-b border-outline bg-white aspect-[3/2]">
+                      <video
+                        src={project.video}
+                        aria-label={project.videoAlt ?? project.title}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        preload="metadata"
+                        className="w-full h-full object-cover object-center block"
+                      />
+                    </div>
+                  ) : (
+                    project.image && (
+                      <div
+                        className={`w-full overflow-hidden border-b border-outline ${
+                          project.imageAspect === 'auto'
+                            ? 'bg-white'
+                            : project.imageAspect === '16/9'
+                              ? 'bg-surface-subtle aspect-video'
+                              : 'bg-surface-subtle aspect-[3/2]'
+                        }`}
+                      >
                         <img
                           src={project.image}
                           alt={project.imageAlt ?? project.title}
                           decoding="async"
-                          className="w-full h-full object-cover object-top block"
+                          className={`w-full block ${
+                            project.imageAspect === 'auto'
+                              ? 'h-auto'
+                              : project.imageFit === 'contain'
+                                ? 'h-full object-contain'
+                                : 'h-full object-cover object-top'
+                          }`}
                         />
                       </div>
-                    )}
+                    )
+                  )}
+
+                  <div className="p-6 flex-1 flex flex-col justify-between gap-4">
                     <div className="flex flex-col gap-2">
                       <h3 className="font-headline text-[18px] leading-[26px] tracking-[-0.1px] font-semibold text-on-surface-card">
                         {project.title}
@@ -621,16 +654,38 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
                         {project.summary}
                       </p>
                     </div>
+
+                    <div className="w-full flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-3 border-t border-outline">
+                      <span className="font-label text-[12px] leading-[16px] font-medium text-muted-slate">
+                        {project.tags.join(' · ')}
+                      </span>
+                      <div className="flex items-center gap-3 shrink-0">
+                        {project.liveUrl && (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex items-center gap-1 font-label text-[12px] leading-[16px] font-semibold text-on-surface hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-[4px] transition-colors duration-150"
+                          >
+                            <span>{t.schoolProjects.liveSite}</span>
+                            <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                          </a>
+                        )}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSelectedProject(project);
+                          }}
+                          className="font-label text-[12px] leading-[16px] font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-[4px]"
+                        >
+                          {t.schoolProjects.details}
+                        </button>
+                      </div>
+                    </div>
                   </div>
-                  <div className="w-full flex items-center justify-between gap-2 pt-3 border-t border-outline">
-                    <span className="font-label text-[12px] leading-[16px] font-medium text-muted-slate">
-                      {project.tags.join(' · ')}
-                    </span>
-                    <span className="font-label text-[12px] leading-[16px] font-semibold text-primary shrink-0">
-                      {t.schoolProjects.details}
-                    </span>
-                  </div>
-                </motion.button>
+                </motion.article>
               ))}
             </AnimatePresence>
           </motion.div>

@@ -5,18 +5,26 @@ export interface ProjectGalleryImage {
   alt: string;
 }
 
+export type ProjectCategory = 'design' | 'frontend' | 'data' | 'volunteer';
+
 export interface SchoolProject {
   id: string;
   title: string;
   summary: string;
   tags: string[];
-  category: 'design' | 'frontend' | 'data' | 'volunteer';
+  category: ProjectCategory;
+  categories?: ProjectCategory[];
   role: string;
   details: string;
   outcomes: string[];
   image?: string;
   imageAlt?: string;
+  imageFit?: 'cover' | 'contain';
+  imageAspect?: '3/2' | '16/9' | 'auto';
+  video?: string;
+  videoAlt?: string;
   gallery?: ProjectGalleryImage[];
+  liveUrl?: string;
 }
 
 export interface SkillGroup {
@@ -71,6 +79,21 @@ export const SCHOOL_PROJECTS: SchoolProject[] = [
       'Collaborated across UI/UX design, frontend implementation, and team reviews',
       'Delivered a clean, accessible website experience for desktop and mobile',
     ],
+    liveUrl: 'https://test-krusarthmey-cz95.vercel.app/',
+    image: '/assets/aistudio/image_5a459903.png',
+    imageAlt:
+      'Krousar Thmey website hero featuring Building Futures Where Every Child belongs, multilingual EN/KH/FR toggle, and Donate Now.',
+    imageAspect: 'auto',
+    gallery: [
+      {
+        src: '/assets/aistudio/image_5a459903.png',
+        alt: 'Krousar Thmey website hero featuring Building Futures Where Every Child belongs, multilingual EN/KH/FR toggle, and Donate Now.',
+      },
+      {
+        src: '/assets/aistudio/image_4430610a.png',
+        alt: 'Krousar Thmey Core Strategic Pillars section highlighting Traditional Music, Khmer Classical & Folk Dance, Shadow Theater, and Arts as Therapy.',
+      },
+    ],
   },
   {
     id: 'komrong-trip',
@@ -86,20 +109,24 @@ export const SCHOOL_PROJECTS: SchoolProject[] = [
       'Built interactive form validation and booking summary UI',
       'Executed cross-breakpoint QA checks before presentation',
     ],
-  },
-  {
-    id: 'cornerstone-coffee',
-    title: 'Cornerstone Coffee Co.',
-    summary: 'Built and deployed a responsive coffee shop website.',
-    tags: ['HTML', 'CSS', 'Vercel'],
-    category: 'frontend',
-    role: 'Frontend Developer',
-    details:
-      'Designed and coded a multi-section responsive website showcasing seasonal menu items, cafe story, and store hours with clean semantic HTML, CSS grid layouts, and deployment on Vercel.',
-    outcomes: [
-      'Structured responsive menu and location sections for mobile and desktop',
-      'Maintained clear visual hierarchy and accessible color contrast',
-      'Deployed production static build via Vercel',
+    liveUrl: 'https://vc-1-trip-booking.vercel.app/',
+    image: '/assets/aistudio/image_444f9b95.png',
+    imageAlt:
+      'Komrong Booking Trip App homepage hero featuring Explore the Kingdom of Wonder and search filters.',
+    imageAspect: 'auto',
+    gallery: [
+      {
+        src: '/assets/aistudio/image_444f9b95.png',
+        alt: 'Komrong Booking Trip App homepage hero featuring Explore the Kingdom of Wonder, map lookup, and date search bar.',
+      },
+      {
+        src: '/assets/aistudio/image_99c2c4be.png',
+        alt: 'Recommended for You curated selection cards showcasing eco-certified and luxury stays.',
+      },
+      {
+        src: '/assets/aistudio/image_970563a8.png',
+        alt: 'All Hotels booking search results with OpenStreetMap location preview, price slider, star rating, and area filters.',
+      },
     ],
   },
   {
@@ -108,6 +135,7 @@ export const SCHOOL_PROJECTS: SchoolProject[] = [
     summary: 'Helped design a chatbot prototype for a financial problem.',
     tags: ['Figma', 'User Flows', 'Prototyping'],
     category: 'design',
+    categories: ['design', 'volunteer'],
     role: 'UI/UX Designer (Hackathon Team)',
     details:
       'Participated in the Credit Bureau Cambodia (CBC) Hackathon to address financial literacy challenges by designing a conversational chatbot prototype that guides users through credit awareness and loan readiness.',
@@ -115,6 +143,19 @@ export const SCHOOL_PROJECTS: SchoolProject[] = [
       'Mapped conversational decision trees and user onboarding flows',
       'Created interactive Figma prototype for live team pitch',
       'Focused on clear, jargon-free guidance for first-time borrowers',
+    ],
+    image: '/assets/aistudio/image_175588ec.png',
+    imageAlt:
+      'Darika Kim and her Passerelles Numériques Cambodia teammates presenting their CBC Hackathon project.',
+    gallery: [
+      {
+        src: '/assets/aistudio/image_175588ec.png',
+        alt: 'Darika Kim and her Passerelles Numériques Cambodia teammates presenting their CBC Hackathon project.',
+      },
+      {
+        src: '/assets/aistudio/image_95210189.png',
+        alt: 'Passerelles Numériques Cambodia students outside the Institute for Banking Studies during the CBC Hackathon event.',
+      },
     ],
   },
   {
@@ -131,6 +172,29 @@ export const SCHOOL_PROJECTS: SchoolProject[] = [
       'Implemented category filtering and responsive grid layouts',
       'Styled consistent spacing and hover states with Tailwind CSS',
     ],
+    liveUrl: 'https://fashion-hub-two-swart.vercel.app/',
+    image: '/assets/aistudio/image_96dac60c.png',
+    imageAlt:
+      'Fashion Hub storefront homepage featuring The Art of Style hero banner and navigation.',
+    imageAspect: 'auto',
+    gallery: [
+      {
+        src: '/assets/aistudio/image_96dac60c.png',
+        alt: 'Fashion Hub storefront homepage featuring The Art of Style hero banner and navigation.',
+      },
+      {
+        src: '/assets/aistudio/image_4ca77bab.png',
+        alt: 'Fashion Hub Summer Vibes lookbook showcase section with editorial fashion photography.',
+      },
+      {
+        src: '/assets/aistudio/image_f3a57a38.png',
+        alt: 'Fashion Hub Men collection catalog page with category tabs and size, color, and price filters.',
+      },
+      {
+        src: '/assets/aistudio/image_1131241c.png',
+        alt: 'Fashion Hub product detail page for Cotton Blouse with gallery thumbnails, Add to Bag, and Buy via Telegram.',
+      },
+    ],
   },
   {
     id: 'student-predictor',
@@ -146,6 +210,10 @@ export const SCHOOL_PROJECTS: SchoolProject[] = [
       'Explored correlation patterns and feature distributions in Python',
       'Documented findings clearly for academic project review',
     ],
+    image: '/assets/aistudio/image_bd50a673.png',
+    imageAlt:
+      'Student Performance Dashboard showing student count, average subject scores, academic details table, participation rate, and examination results charts.',
+    imageAspect: 'auto',
   },
   {
     id: 'rice-classification',
@@ -161,21 +229,10 @@ export const SCHOOL_PROJECTS: SchoolProject[] = [
       'Evaluated classification accuracy across labeled grain samples',
       'Presented practical agricultural technology use cases',
     ],
-  },
-  {
-    id: 'skincare-ecommerce',
-    title: 'Skincare E-commerce',
-    summary: 'Designed a storefront concept for skincare products.',
-    tags: ['Figma', 'Wireframes'],
-    category: 'design',
-    role: 'UI/UX Designer',
-    details:
-      'Crafted wireframes and high-fidelity storefront mockups for a skincare brand, emphasizing ingredient transparency, routine pairing, and mobile product browsing.',
-    outcomes: [
-      'Developed low-fidelity wireframes to validate category navigation',
-      'Designed product detail pages highlighting skin type and usage steps',
-      'Established clean spacing and neutral editorial presentation',
-    ],
+    image: '/assets/aistudio/image_55a1efe3.png',
+    imageAlt:
+      'Rice grain morphological comparison chart showing raw spikelet, raw kernel, milled kernel, and cooked kernel across Basmati, Pathum Thani 1, and F2/F3 seed samples.',
+    imageAspect: 'auto',
   },
   {
     id: 'smartwatch-website',
@@ -185,11 +242,38 @@ export const SCHOOL_PROJECTS: SchoolProject[] = [
     category: 'frontend',
     role: 'Frontend Developer',
     details:
-      'Implemented a responsive product landing page highlighting wearable health tracking features, interactive color/band previews, and technical specifications.',
+      'Implemented the responsive Chronos & Co watch storefront featuring a Luxury Watches for Every Style hero, Featured Collection grid, Men’s/Women’s/Smart category filters, editorial journal, and customer reviews.',
     outcomes: [
-      'Created interactive product variant switcher in vanilla JavaScript',
-      'Built responsive feature comparison grid across breakpoints',
-      'Optimized layout structure for clear product storytelling',
+      'Created interactive product variant and category filter controls in vanilla JavaScript',
+      'Built responsive collection, journal, and testimonial grids across breakpoints',
+      'Optimized layout structure for clear luxury and smartwatch storytelling',
+    ],
+    liveUrl: 'https://watch-app-xi.vercel.app/',
+    image: '/assets/aistudio/image_4ab4aaa3.png',
+    imageAlt:
+      'Chronos & Co Luxury Watches and Smartwatch website hero featuring Luxury Watches for Every Style.',
+    imageAspect: 'auto',
+    gallery: [
+      {
+        src: '/assets/aistudio/image_4ab4aaa3.png',
+        alt: 'Chronos & Co homepage hero featuring Luxury Watches for Every Style and primary navigation.',
+      },
+      {
+        src: '/assets/aistudio/image_8983dd4c.png',
+        alt: 'The Featured Collection product grid showcasing classic and smart timepieces.',
+      },
+      {
+        src: '/assets/aistudio/image_1b68026d.png',
+        alt: 'Collection catalog page with All, Men’s, Women’s, Smart, and Limited filter tabs.',
+      },
+      {
+        src: '/assets/aistudio/image_f13b1857.png',
+        alt: 'The Chronos Journal editorial blog section with article cards.',
+      },
+      {
+        src: '/assets/aistudio/image_53fe6b4a.png',
+        alt: 'Our Values and Our Clients Speak five-star customer testimonials section.',
+      },
     ],
   },
   {
@@ -226,6 +310,66 @@ export const SCHOOL_PROJECTS: SchoolProject[] = [
       {
         src: '/assets/aistudio/image_7670de0a.png',
         alt: 'Darika Kim wearing her PNC volunteer badge greeting visitors on campus during the school event.',
+      },
+      {
+        src: '/assets/aistudio/image_3c7634af.png',
+        alt: 'Darika Kim and fellow PNC volunteers standing in front of The 8th Career & Education Fair banner at Passerelles Numériques Cambodia.',
+      },
+    ],
+  },
+  {
+    id: 'codingate-company-visit',
+    title: 'Codingate Technology · Company Visit',
+    summary:
+      'Joined a study tour and knowledge-exchange visit to Codingate Technology Co., Ltd. with Passerelles Numériques Cambodia.',
+    tags: ['Company Visit', 'Codingate', 'PNC'],
+    category: 'volunteer',
+    role: 'Study Tour Participant · PNC & Codingate Technology',
+    details:
+      'Participated in the Study Tour & Knowledge Exchange Program between Codingate Technology Co., Ltd. and Passerelles Numériques Cambodia (PNC). Engaged in collaborative sessions with industry developers, practiced teamwork exercises, and learned real-world software company workflows.',
+    outcomes: [
+      'Exchanged practical insights with engineers and designers at Codingate Technology',
+      'Collaborated in group workshops and interactive problem-solving activities',
+      'Strengthened understanding of professional software development culture in Cambodia',
+    ],
+    image: '/assets/codingate-company-visit.png',
+    imageAlt:
+      'Passerelles Numériques Cambodia students collaborating during a study tour and knowledge exchange visit at Codingate Technology Co., Ltd.',
+    imageFit: 'cover',
+    imageAspect: '16/9',
+  },
+  {
+    id: 'chhoukshop-ecommerce',
+    title: 'ChhoukShop · Beauty E-Commerce',
+    summary:
+      'Built a responsive Laravel beauty & skincare e-commerce platform with product browsing, About showcase, and member authentication.',
+    tags: ['Laravel', 'Tailwind CSS', 'E-Commerce'],
+    category: 'frontend',
+    role: 'Full-Stack & UI Developer · Laravel',
+    details:
+      'Developed the ChhoukShop beauty and skincare online store using Laravel and Tailwind CSS. Implemented the multi-section storefront including an interactive hero product carousel, About Us trust highlights, shopping bag access, and a split-screen member login and registration flow.',
+    outcomes: [
+      'Built responsive Blade views in Laravel for Home, Products, About, Contact, and Auth flows',
+      'Designed an engaging gradient hero carousel, customer rating stats, and brand story cards',
+      'Created a split-screen member sign-in interface with social login and language selector UI',
+    ],
+    liveUrl: 'https://ecommerce-frontend-sand-alpha.vercel.app/',
+    image: '/assets/aistudio/image_48bf0a4b.png',
+    imageAlt:
+      'ChhoukShop Laravel e-commerce homepage featuring Liquid Foundation hero and Makeup Artist Collection carousel.',
+    imageAspect: 'auto',
+    gallery: [
+      {
+        src: '/assets/aistudio/image_48bf0a4b.png',
+        alt: 'ChhoukShop homepage hero featuring Liquid Foundation, customer ratings, and Makeup Artist Collection slider.',
+      },
+      {
+        src: '/assets/aistudio/image_eb87e65c.png',
+        alt: 'ChhoukShop About Us section showcasing Your Trusted Beauty Destination, Glow Skin products, and 24/7 support highlights.',
+      },
+      {
+        src: '/assets/aistudio/image_0997bbfe.png',
+        alt: 'ChhoukShop split-screen Login page with community highlights, customer review card, and Google sign-in.',
       },
     ],
   },
