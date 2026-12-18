@@ -20,7 +20,7 @@ export const SoryaCaseStudy: React.FC<SoryaCaseStudyProps> = ({ onNavigate }) =>
   return (
     <>
       {/* Case Study Hero */}
-      <section className="border-b border-outline">
+      <section>
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-[88px] flex flex-col gap-6">
           <motion.button
             type="button"
@@ -95,7 +95,7 @@ export const SoryaCaseStudy: React.FC<SoryaCaseStudyProps> = ({ onNavigate }) =>
       </section>
 
       {/* Overview & Role */}
-      <section className="border-b border-outline">
+      <section>
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -123,7 +123,7 @@ export const SoryaCaseStudy: React.FC<SoryaCaseStudyProps> = ({ onNavigate }) =>
       </section>
 
       {/* Key Design Decisions */}
-      <section className="border-b border-outline">
+      <section>
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-[88px] flex flex-col gap-8">
           <motion.h2
             initial={{ opacity: 0, y: 16 }}
@@ -158,7 +158,7 @@ export const SoryaCaseStudy: React.FC<SoryaCaseStudyProps> = ({ onNavigate }) =>
       </section>
 
       {/* Final Screens */}
-      <section className="border-b border-outline">
+      <section>
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-[88px] flex flex-col gap-8">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -225,7 +225,7 @@ export const SoryaCaseStudy: React.FC<SoryaCaseStudyProps> = ({ onNavigate }) =>
               type="button"
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.98 }}
-              onClick={() => onNavigate('aba')}
+              onClick={() => onNavigate('fura-habitech')}
               className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-[8px] bg-primary text-on-primary hover:bg-primary-hover font-label text-[14px] font-semibold transition-colors duration-150"
             >
               <span>{c.nextLabel}</span>

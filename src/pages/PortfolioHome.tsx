@@ -9,7 +9,6 @@ import {
 import { useLanguage } from '../i18n/LanguageContext';
 import { getTranslations, LocalizedProject } from '../i18n/translations';
 import { SoryaPreview } from '../components/SoryaPreview';
-import { AbaPreview } from '../components/AbaPreview';
 import { FuraHabitechPreview } from '../components/FuraHabitechPreview';
 import { WinCleanPreview } from '../components/WinCleanPreview';
 import { SchoolProjectModal } from '../components/SchoolProjectModal';
@@ -69,7 +68,7 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
       {/* Hero */}
       <section
         id="home"
-        className="relative overflow-hidden border-b border-outline bg-white dark:bg-[#020511] transition-colors duration-200"
+        className="relative overflow-hidden bg-white dark:bg-[#020511] transition-colors duration-200"
       >
         <HeroSpaceBackdrop />
 
@@ -100,7 +99,7 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
                   const isName =
                     lang === 'en'
                       ? word === 'Darika' || word === 'Kim.'
-                      : word === 'ដារីកា' || word === 'គីម។';
+                      : word === 'ដារីកា' || word === 'គឹម។';
                   const charOffset = t.hero.headlineWords.slice(0, wordIndex).join('').length;
 
                   if (lang === 'km') {
@@ -242,14 +241,6 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
               >
                 Sorya AI
               </button>
-              {t.hero.bioBetween1}
-              <button
-                type="button"
-                onClick={() => onOpenCaseStudy('aba')}
-                className="font-semibold text-on-surface hover:text-primary dark:text-white dark:hover:text-[#7DD3FC] transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-[#7DD3FC] rounded-sm"
-              >
-                ABA
-              </button>
               {t.hero.bioBetween2}
               <button
                 type="button"
@@ -320,7 +311,7 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
       <TechLogoMarquee />
 
       {/* Featured Work at SKAI Technology */}
-      <section id="featured-work" className="border-b border-outline">
+      <section id="featured-work">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-[72px] flex flex-col gap-6 md:gap-8">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -345,20 +336,14 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
               preview: <SoryaPreview compact />,
             },
             {
-              id: 'aba' as const,
-              num: '02',
-              data: t.featuredWork.aba,
-              preview: <AbaPreview compact />,
-            },
-            {
               id: 'fura-habitech' as const,
-              num: '03',
+              num: '02',
               data: t.featuredWork.fura,
               preview: <FuraHabitechPreview compact />,
             },
             {
               id: 'win-clean' as const,
-              num: '04',
+              num: '03',
               data: t.featuredWork.winClean,
               preview: <WinCleanPreview compact />,
             },
@@ -470,7 +455,7 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
       </section>
 
       {/* About & Skills */}
-      <section id="about-skills" className="border-b border-outline">
+      <section id="about-skills">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-[88px] grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -537,7 +522,7 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
       </section>
 
       {/* Selected School Projects */}
-      <section id="projects" className="border-b border-outline">
+      <section id="projects">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-[88px] flex flex-col gap-8">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -692,159 +677,159 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
         </div>
       </section>
 
-      {/* Experience and Education */}
-      <section id="experience">
-        <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-[88px] grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      {/* Experience & Contact Shared Cosmic Backdrop */}
+      <div className="relative overflow-hidden bg-white text-on-surface dark:bg-[#020511] dark:text-white transition-colors duration-200">
+        <ContactSpaceBackdrop />
+
+        {/* Experience and Education */}
+        <section id="experience" className="relative z-10">
+          <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-[88px] grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
+              className="lg:col-span-4 flex flex-col gap-2"
+            >
+              <h2 className="font-headline text-[28px] leading-[36px] tracking-[-0.4px] md:text-[36px] md:leading-[46px] md:tracking-[-0.7px] font-bold text-on-surface dark:text-white text-balance">
+                {t.experience.heading}
+              </h2>
+              <p className="font-body text-[16px] leading-[26px] text-muted-slate dark:text-slate-300 text-pretty">
+                {t.experience.subtitle}
+              </p>
+            </motion.div>
+
+            <div className="lg:col-span-8 flex flex-col gap-6 border-l border-outline-strong dark:border-white/20 pl-5 md:pl-8">
+              {t.experience.items.map((entry, index) => (
+                <motion.article
+                  key={entry.id}
+                  initial={{ opacity: 0, x: -12 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.35, delay: index * 0.08, ease: EASE_OUT_EXPO }}
+                  className={`relative bg-surface-card dark:backdrop-blur-md rounded-[12px] flex flex-col ${
+                    entry.isCurrent
+                      ? 'border border-primary dark:bg-[#0B1426]/65 dark:border-[#60A5FA]/70 rounded-[16px] p-6 md:p-8 shadow-card gap-2'
+                      : 'border border-outline dark:bg-[#0B1426]/55 dark:border-white/15 p-5 md:p-6 gap-1'
+                  }`}
+                >
+                  <span
+                    className={`hidden md:block absolute rounded-full border-surface dark:border-[#020511] ${
+                      entry.isCurrent
+                        ? '-left-[41px] top-8 w-4 h-4 bg-primary border-4'
+                        : '-left-[39px] top-7 w-3 h-3 bg-outline-strong dark:bg-white/40 border-2'
+                    }`}
+                    aria-hidden="true"
+                  />
+                  {entry.isCurrent ? (
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-label text-[13px] leading-[18px] font-semibold text-primary dark:text-[#60A5FA]">
+                        {entry.type}
+                      </span>
+                      <span className="font-label text-[13px] leading-[18px] font-medium text-muted-slate dark:text-slate-300 tabular-nums">
+                        {entry.period}
+                      </span>
+                    </div>
+                  ) : (
+                    <span className="font-label text-[13px] leading-[18px] font-medium text-muted-slate dark:text-slate-300 tabular-nums">
+                      {entry.period}
+                    </span>
+                  )}
+
+                  <h3
+                    className={`font-headline text-on-surface dark:text-white ${
+                      entry.isCurrent
+                        ? 'text-[20px] md:text-[24px] leading-[28px] md:leading-[32px] font-semibold tracking-[-0.3px]'
+                        : 'text-[18px] leading-[26px] font-semibold tracking-[-0.1px]'
+                    }`}
+                  >
+                    {entry.title}
+                  </h3>
+
+                  {entry.description && (
+                    <p className="font-body text-[15px] md:text-[16px] leading-[24px] md:leading-[26px] text-muted-slate dark:text-slate-300 max-w-prose text-pretty">
+                      {entry.description}
+                    </p>
+                  )}
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section id="contact" className="relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
-            className="lg:col-span-4 flex flex-col gap-2"
+            className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-[88px] flex flex-col gap-6"
           >
-            <h2 className="font-headline text-[28px] leading-[36px] tracking-[-0.4px] md:text-[36px] md:leading-[46px] md:tracking-[-0.7px] font-bold text-on-surface text-balance">
-              {t.experience.heading}
-            </h2>
-            <p className="font-body text-[16px] leading-[26px] text-muted-slate text-pretty">
-              {t.experience.subtitle}
+            <div className="flex flex-col gap-4 max-w-prose">
+              <TypewriterHeading
+                text={t.contact.heading}
+                accentWord={lang === 'en' ? 'Together.' : 'ជាមួយគ្នា។'}
+                lang={lang}
+                className="font-headline text-[28px] leading-[36px] tracking-[-0.4px] md:text-[36px] md:leading-[46px] md:tracking-[-0.7px] font-bold text-on-surface dark:text-white text-balance"
+              />
+              <p className="font-body text-[16px] leading-[26px] md:text-[18px] md:leading-[29px] text-muted-slate dark:text-slate-300 text-pretty">
+                {t.contact.subtitle}
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
+              <motion.a
+                href={`mailto:${PORTFOLIO_EMAIL}`}
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.15, ease: EASE_OUT_EXPO }}
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-[8px] bg-primary text-on-primary hover:bg-primary-hover font-label text-[15px] leading-[20px] font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-[#7DD3FC] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#020511] transition-colors duration-150 ease-out"
+              >
+                {t.contact.sendEmail}
+              </motion.a>
+
+              <motion.a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.15, ease: EASE_OUT_EXPO }}
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-[8px] bg-surface-card text-on-surface border border-outline-strong hover:bg-surface-subtle hover:border-primary/40 dark:bg-[#0F172A]/75 dark:text-white dark:border-white/25 dark:hover:bg-[#1E293B]/90 dark:hover:border-white/45 font-label text-[15px] leading-[20px] font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-[#7DD3FC] transition-colors duration-150 ease-out"
+              >
+                <span>{t.contact.linkedin}</span>
+                <ExternalLink className="w-[18px] h-[18px]" aria-hidden="true" />
+              </motion.a>
+
+              <motion.button
+                type="button"
+                onClick={handleCopyEmail}
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.15, ease: EASE_OUT_EXPO }}
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-[8px] border border-outline-strong text-muted-slate hover:text-on-surface hover:bg-surface-subtle dark:border-white/20 dark:text-slate-300 dark:hover:text-white dark:hover:border-white/40 dark:hover:bg-[#0F172A]/60 font-label text-[14px] leading-[20px] font-medium whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-[#7DD3FC] transition-colors duration-150 ease-out"
+              >
+                {emailCopied ? (
+                  <>
+                    <Check className="w-4 h-4 text-success dark:text-[#4ADE80]" aria-hidden="true" />
+                    <span className="text-on-surface dark:text-white">{t.contact.emailCopied}</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-4 h-4" aria-hidden="true" />
+                    <span>{t.contact.copyEmail}</span>
+                  </>
+                )}
+              </motion.button>
+            </div>
+
+            <p className="font-body text-[14px] leading-[21px] text-muted-slate dark:text-slate-300 break-all">
+              {PORTFOLIO_EMAIL}
             </p>
           </motion.div>
-
-          <div className="lg:col-span-8 flex flex-col gap-6 border-l border-outline-strong pl-5 md:pl-8">
-            {t.experience.items.map((entry, index) => (
-              <motion.article
-                key={entry.id}
-                initial={{ opacity: 0, x: -12 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.35, delay: index * 0.08, ease: EASE_OUT_EXPO }}
-                className={`relative bg-surface-card rounded-[12px] flex flex-col ${
-                  entry.isCurrent
-                    ? 'border border-primary rounded-[16px] p-6 md:p-8 shadow-card gap-2'
-                    : 'border border-outline p-5 md:p-6 gap-1'
-                }`}
-              >
-                <span
-                  className={`hidden md:block absolute rounded-full border-surface ${
-                    entry.isCurrent
-                      ? '-left-[41px] top-8 w-4 h-4 bg-primary border-4'
-                      : '-left-[39px] top-7 w-3 h-3 bg-outline-strong border-2'
-                  }`}
-                  aria-hidden="true"
-                />
-                {entry.isCurrent ? (
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-label text-[13px] leading-[18px] font-semibold text-primary">
-                      {entry.type}
-                    </span>
-                    <span className="font-label text-[13px] leading-[18px] font-medium text-muted-slate tabular-nums">
-                      {entry.period}
-                    </span>
-                  </div>
-                ) : (
-                  <span className="font-label text-[13px] leading-[18px] font-medium text-muted-slate tabular-nums">
-                    {entry.period}
-                  </span>
-                )}
-
-                <h3
-                  className={`font-headline text-on-surface ${
-                    entry.isCurrent
-                      ? 'text-[20px] md:text-[24px] leading-[28px] md:leading-[32px] font-semibold tracking-[-0.3px]'
-                      : 'text-[18px] leading-[26px] font-semibold tracking-[-0.1px]'
-                  }`}
-                >
-                  {entry.title}
-                </h3>
-
-                {entry.description && (
-                  <p className="font-body text-[15px] md:text-[16px] leading-[24px] md:leading-[26px] text-muted-slate max-w-prose text-pretty">
-                    {entry.description}
-                  </p>
-                )}
-              </motion.article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Contact */}
-      <section
-        id="contact"
-        className="relative overflow-hidden bg-white text-on-surface dark:bg-[#020511] dark:text-white border-t border-outline transition-colors duration-200"
-      >
-        <ContactSpaceBackdrop />
-
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
-          className="relative z-10 max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-[88px] flex flex-col gap-6"
-        >
-          <div className="flex flex-col gap-4 max-w-prose">
-            <TypewriterHeading
-              text={t.contact.heading}
-              accentWord={lang === 'en' ? 'Together.' : 'ជាមួយគ្នា។'}
-              lang={lang}
-              className="font-headline text-[28px] leading-[36px] tracking-[-0.4px] md:text-[36px] md:leading-[46px] md:tracking-[-0.7px] font-bold text-on-surface dark:text-white text-balance"
-            />
-            <p className="font-body text-[16px] leading-[26px] md:text-[18px] md:leading-[29px] text-muted-slate dark:text-slate-300 text-pretty">
-              {t.contact.subtitle}
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
-            <motion.a
-              href={`mailto:${PORTFOLIO_EMAIL}`}
-              whileHover={{ y: -1 }}
-              whileTap={{ scale: 0.98 }}
-              transition={{ duration: 0.15, ease: EASE_OUT_EXPO }}
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-[8px] bg-primary text-on-primary hover:bg-primary-hover font-label text-[15px] leading-[20px] font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-[#7DD3FC] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#020511] transition-colors duration-150 ease-out"
-            >
-              {t.contact.sendEmail}
-            </motion.a>
-
-            <motion.a
-              href={LINKEDIN_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ y: -1 }}
-              whileTap={{ scale: 0.98 }}
-              transition={{ duration: 0.15, ease: EASE_OUT_EXPO }}
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-[8px] bg-surface-card text-on-surface border border-outline-strong hover:bg-surface-subtle hover:border-primary/40 dark:bg-[#0F172A]/75 dark:text-white dark:border-white/25 dark:hover:bg-[#1E293B]/90 dark:hover:border-white/45 font-label text-[15px] leading-[20px] font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-[#7DD3FC] transition-colors duration-150 ease-out"
-            >
-              <span>{t.contact.linkedin}</span>
-              <ExternalLink className="w-[18px] h-[18px]" aria-hidden="true" />
-            </motion.a>
-
-            <motion.button
-              type="button"
-              onClick={handleCopyEmail}
-              whileHover={{ y: -1 }}
-              whileTap={{ scale: 0.98 }}
-              transition={{ duration: 0.15, ease: EASE_OUT_EXPO }}
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-[8px] border border-outline-strong text-muted-slate hover:text-on-surface hover:bg-surface-subtle dark:border-white/20 dark:text-slate-300 dark:hover:text-white dark:hover:border-white/40 dark:hover:bg-[#0F172A]/60 font-label text-[14px] leading-[20px] font-medium whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-[#7DD3FC] transition-colors duration-150 ease-out"
-            >
-              {emailCopied ? (
-                <>
-                  <Check className="w-4 h-4 text-success dark:text-[#4ADE80]" aria-hidden="true" />
-                  <span className="text-on-surface dark:text-white">{t.contact.emailCopied}</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-4 h-4" aria-hidden="true" />
-                  <span>{t.contact.copyEmail}</span>
-                </>
-              )}
-            </motion.button>
-          </div>
-
-          <p className="font-body text-[14px] leading-[21px] text-muted-slate dark:text-slate-300 break-all">
-            {PORTFOLIO_EMAIL}
-          </p>
-        </motion.div>
-      </section>
+        </section>
+      </div>
 
       <SchoolProjectModal
         project={selectedProject}

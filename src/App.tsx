@@ -12,16 +12,14 @@ import { Footer } from './components/Footer';
 import { ThemeToggle, ThemeMode } from './components/ThemeToggle';
 import { PortfolioHome } from './pages/PortfolioHome';
 import { SoryaCaseStudy } from './pages/SoryaCaseStudy';
-import { AbaCaseStudy } from './pages/AbaCaseStudy';
 import { FuraHabitechCaseStudy } from './pages/FuraHabitechCaseStudy';
 import { WinCleanCaseStudy } from './pages/WinCleanCaseStudy';
 
-const THEME_STORAGE_KEY = 'darika-portfolio-theme';
+const THEME_STORAGE_KEY = 'darika-portfolio-theme-v2';
 
 function getViewFromHash(): RouteView {
   const hash = window.location.hash;
   if (hash === '#/case-study/sorya-ai') return 'sorya-ai';
-  if (hash === '#/case-study/aba') return 'aba';
   if (hash === '#/case-study/fura-habitech') return 'fura-habitech';
   if (hash === '#/case-study/win-clean') return 'win-clean';
   return 'home';
@@ -34,7 +32,7 @@ function getInitialTheme(): ThemeMode {
   } catch {
     // ignore storage errors
   }
-  return 'light';
+  return 'dark';
 }
 
 function AppShell() {
@@ -65,11 +63,9 @@ function AppShell() {
   }, []);
 
   useEffect(() => {
-    const brand = lang === 'km' ? 'ដារីកា គីម' : 'Darika Kim';
+    const brand = lang === 'km' ? 'ដារីកា គឹម' : 'Darika Kim';
     if (currentView === 'sorya-ai') {
       document.title = `Sorya AI · ${brand}`;
-    } else if (currentView === 'aba') {
-      document.title = `ABA · ${brand}`;
     } else if (currentView === 'fura-habitech') {
       document.title = `Fura Habitech · ${brand}`;
     } else if (currentView === 'win-clean') {
@@ -77,7 +73,7 @@ function AppShell() {
     } else {
       document.title =
         lang === 'km'
-          ? 'ដារីកា គីម — អ្នករចនា UI/UX និងអ្នកអភិវឌ្ឍន៍ Frontend'
+          ? 'ដារីកា គឹម — អ្នករចនា UI/UX និងអ្នកអភិវឌ្ឍន៍ Frontend'
           : 'Darika Kim — UI/UX Designer & Frontend Developer';
     }
   }, [currentView, lang]);
@@ -86,13 +82,6 @@ function AppShell() {
     if (view === 'sorya-ai') {
       window.location.hash = '#/case-study/sorya-ai';
       setCurrentView('sorya-ai');
-      window.scrollTo({ top: 0, behavior: 'auto' });
-      return;
-    }
-
-    if (view === 'aba') {
-      window.location.hash = '#/case-study/aba';
-      setCurrentView('aba');
       window.scrollTo({ top: 0, behavior: 'auto' });
       return;
     }
@@ -158,17 +147,6 @@ function AppShell() {
                 transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               >
                 <SoryaCaseStudy onNavigate={handleNavigate} />
-              </motion.div>
-            )}
-            {currentView === 'aba' && (
-              <motion.div
-                key="aba"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <AbaCaseStudy onNavigate={handleNavigate} />
               </motion.div>
             )}
             {currentView === 'fura-habitech' && (

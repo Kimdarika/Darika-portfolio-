@@ -1,4 +1,4 @@
-export type RouteView = 'home' | 'sorya-ai' | 'aba' | 'fura-habitech' | 'win-clean';
+export type RouteView = 'home' | 'sorya-ai' | 'fura-habitech' | 'win-clean';
 
 export interface ProjectGalleryImage {
   src: string;
@@ -210,7 +210,7 @@ export const SCHOOL_PROJECTS: SchoolProject[] = [
       'Explored correlation patterns and feature distributions in Python',
       'Documented findings clearly for academic project review',
     ],
-    image: '/assets/aistudio/image_bd50a673.png',
+    image: '/assets/student-performance-dashboard.png',
     imageAlt:
       'Student Performance Dashboard showing student count, average subject scores, academic details table, participation rate, and examination results charts.',
     imageAspect: 'auto',
@@ -392,7 +392,7 @@ export const EXPERIENCE_TIMELINE = [
     period: '3 August–3 December 2026 · Phnom Penh',
     title: 'SKAI Technology · UI/UX Design Intern',
     description:
-      'Designed responsive Figma interfaces, mapped user flows, participated in design reviews, and supported QA across internship projects including Sorya AI, ABA, and Fura Habitech.',
+      'Designed responsive Figma interfaces, mapped user flows, participated in design reviews, and supported QA across internship projects including Sorya AI and Fura Habitech.',
   },
   {
     id: 'pnc',

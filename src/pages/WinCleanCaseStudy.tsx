@@ -21,7 +21,7 @@ export const WinCleanCaseStudy: React.FC<WinCleanCaseStudyProps> = ({ onNavigate
   return (
     <>
       {/* Case Study Hero */}
-      <section className="border-b border-outline">
+      <section>
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-[88px] flex flex-col gap-6">
           <motion.button
             type="button"
@@ -96,7 +96,7 @@ export const WinCleanCaseStudy: React.FC<WinCleanCaseStudyProps> = ({ onNavigate
       </section>
 
       {/* Overview & Role */}
-      <section className="border-b border-outline">
+      <section>
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -124,7 +124,7 @@ export const WinCleanCaseStudy: React.FC<WinCleanCaseStudyProps> = ({ onNavigate
       </section>
 
       {/* Key Design Decisions */}
-      <section className="border-b border-outline">
+      <section>
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-[88px] flex flex-col gap-8">
           <motion.h2
             initial={{ opacity: 0, y: 16 }}
@@ -159,7 +159,7 @@ export const WinCleanCaseStudy: React.FC<WinCleanCaseStudyProps> = ({ onNavigate
       </section>
 
       {/* Final Screens & Localization */}
-      <section className="border-b border-outline">
+      <section>
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-[88px] flex flex-col gap-8">
           <motion.div
             initial={{ opacity: 0, y: 16 }}

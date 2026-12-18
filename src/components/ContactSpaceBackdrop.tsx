@@ -6,6 +6,7 @@ import {
   useSpring,
   useTransform,
 } from 'motion/react';
+import { AnimatedStarfield } from './AnimatedStarfield';
 
 export const ContactSpaceBackdrop: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
@@ -79,21 +80,24 @@ export const ContactSpaceBackdrop: React.FC = () => {
           alt=""
           loading="lazy"
           decoding="async"
-          className="w-full h-full object-cover object-[90%_62%]"
+          className="w-full h-full object-cover object-[85%_75%]"
         />
       </motion.div>
 
-      {/* Left readability scrim for heading and buttons */}
+      <AnimatedStarfield maxYPercent={82} />
+
+      {/* Readability scrim keeping moon and horizon glow vibrant while keeping copy crisp */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 68% 80% at 24% 42%, rgba(2, 5, 17, 0.62) 0%, rgba(2, 5, 17, 0.25) 58%, rgba(2, 5, 17, 0) 100%)',
+            'radial-gradient(ellipse 72% 85% at 24% 68%, rgba(2, 5, 17, 0.52) 0%, rgba(2, 5, 17, 0.22) 58%, rgba(2, 5, 17, 0) 100%)',
         }}
       />
 
-      {/* Seamless blend into dark footer */}
-      <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#020511] to-transparent" />
+      {/* Seamless blend from Projects section above and into dark Footer below */}
+      <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#0B1120] to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#020511] to-transparent" />
     </div>
   );
 };

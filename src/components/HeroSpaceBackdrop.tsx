@@ -6,6 +6,7 @@ import {
   useSpring,
   useTransform,
 } from 'motion/react';
+import { AnimatedStarfield } from './AnimatedStarfield';
 
 export const HeroSpaceBackdrop: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
@@ -83,6 +84,8 @@ export const HeroSpaceBackdrop: React.FC = () => {
           className="w-full h-full object-cover object-[100%_64%]"
         />
       </motion.div>
+
+      <AnimatedStarfield maxYPercent={68} />
 
       {/* Subtle left-sky readability scrim so headline and buttons stay crisp without dulling the horizon glow */}
       <div

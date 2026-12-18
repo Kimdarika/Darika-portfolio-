@@ -21,7 +21,7 @@ export const FuraHabitechCaseStudy: React.FC<FuraHabitechCaseStudyProps> = ({ on
   return (
     <>
       {/* Case Study Hero */}
-      <section className="border-b border-outline">
+      <section>
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-[88px] flex flex-col gap-6">
           <motion.button
             type="button"
@@ -96,7 +96,7 @@ export const FuraHabitechCaseStudy: React.FC<FuraHabitechCaseStudyProps> = ({ on
       </section>
 
       {/* Overview & Contribution */}
-      <section className="border-b border-outline">
+      <section>
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -124,7 +124,7 @@ export const FuraHabitechCaseStudy: React.FC<FuraHabitechCaseStudyProps> = ({ on
       </section>
 
       {/* Key Design Decisions */}
-      <section className="border-b border-outline">
+      <section>
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-[88px] flex flex-col gap-8">
           <motion.h2
             initial={{ opacity: 0, y: 16 }}
@@ -159,7 +159,7 @@ export const FuraHabitechCaseStudy: React.FC<FuraHabitechCaseStudyProps> = ({ on
       </section>
 
       {/* Interactive Screens */}
-      <section className="border-b border-outline">
+      <section>
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-[88px] flex flex-col gap-8">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -214,7 +214,7 @@ export const FuraHabitechCaseStudy: React.FC<FuraHabitechCaseStudyProps> = ({ on
               type="button"
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.98 }}
-              onClick={() => onNavigate('aba')}
+              onClick={() => onNavigate('sorya-ai')}
               className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-[8px] border border-outline-strong bg-surface-card text-on-surface hover:bg-surface-subtle font-label text-[14px] font-semibold transition-colors duration-150"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />

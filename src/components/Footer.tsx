@@ -26,7 +26,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   };
 
   return (
-    <footer className="bg-white text-on-surface border-t border-outline dark:bg-[#020511] dark:text-white dark:border-white/15 transition-colors duration-200">
+    <footer className="bg-white text-on-surface dark:bg-[#020511] dark:text-white transition-colors duration-200">
       <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="flex flex-col gap-1">
           <span className="font-headline text-[18px] leading-[26px] font-semibold tracking-[-0.1px] text-on-surface dark:text-white">

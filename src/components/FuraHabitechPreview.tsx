@@ -10,18 +10,18 @@ const COPY = {
   en: {
     headerTitle: 'Fura Habitech · Responsive Web Platform Showcase',
     badge: 'Figma Design',
-    alt: 'Fura Habitech responsive web UI showcase in Figma displaying global real asset hero, investment governance framework, construction materials, and real estate project listing cards.',
+    alt: 'Fura Habitech responsive web UI showcase in Figma displaying global real asset hero, investment governance framework, mobile screens, and Habitech company cards.',
     caption:
-      'Responsive real estate investment platform designed in Figma — global hero, governance structure, material systems, and property listing cards.',
+      'Responsive real estate investment platform designed in Figma — global hero, governance structure, mobile layouts, and Habitech company cards.',
     zoomLabel: 'Expand Fura Habitech platform showcase',
     closeLabel: 'Close expanded view',
   },
   km: {
     headerTitle: 'Fura Habitech · គំរូគេហទំព័រ Responsive ពេញលេញ',
     badge: 'រចនាក្នុង Figma',
-    alt: 'ការរចនាគេហទំព័រ Fura Habitech Responsive ក្នុង Figma បង្ហាញទំព័រដើម ក្របខ័ណ្ឌអភិបាលកិច្ច សម្ភារៈសំណង់ និងកាតបញ្ជីគម្រោងអចលនទ្រព្យ។',
+    alt: 'ការរចនាគេហទំព័រ Fura Habitech Responsive ក្នុង Figma បង្ហាញទំព័រដើម ក្របខ័ណ្ឌអភិបាលកិច្ច អេក្រង់ទូរស័ព្ទ និងកាតក្រុមហ៊ុន Habitech។',
     caption:
-      'គេហទំព័រវិនិយោគអចលនទ្រព្យ Responsive រចនាក្នុង Figma — ទំព័រដើម ក្របខ័ណ្ឌវិនិយោគ សម្ភារៈសំណង់ និងកាតបញ្ជីលំនៅដ្ឋាន។',
+      'គេហទំព័រវិនិយោគអចលនទ្រព្យ Responsive រចនាក្នុង Figma — ទំព័រដើម ក្របខ័ណ្ឌវិនិយោគ ទិដ្ឋភាពទូរស័ព្ទ និងកាតក្រុមហ៊ុន Habitech។',
     zoomLabel: 'ពង្រីករូបភាពគេហទំព័រ Fura Habitech',
     closeLabel: 'បិទទិដ្ឋភាពពង្រីក',
   },
@@ -33,9 +33,8 @@ export const FuraHabitechPreview: React.FC<FuraHabitechPreviewProps> = ({ compac
 
   return (
     <FigmaShowcaseFrame
-      src="/assets/fura-habitech-white.png"
-      darkSrc="/assets/fura-habitech-dark.png"
-      frameBgClass="bg-white dark:bg-[#111A2E]"
+      src="/assets/aistudio/image_2d157986.png"
+      frameBgClass="bg-surface-card"
       compact={compact}
       {...copy}
     />

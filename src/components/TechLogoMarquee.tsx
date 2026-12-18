@@ -247,7 +247,7 @@ export const TechLogoMarquee: React.FC = () => {
   return (
     <section
       aria-label={labelText}
-      className="border-b border-outline bg-surface overflow-hidden"
+      className="bg-surface overflow-hidden"
     >
       <motion.div
         initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}

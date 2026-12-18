@@ -30,7 +30,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
   };
 
   return (
-    <header className="sticky top-0 z-30 bg-surface/95 backdrop-blur-sm border-b border-outline">
+    <header className="sticky top-0 z-30 bg-surface/95 backdrop-blur-sm">
       <div className="max-w-[1280px] mx-auto px-5 md:px-8 h-16 md:h-20 flex items-center justify-between gap-4 lg:gap-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a

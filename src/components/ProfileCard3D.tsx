@@ -94,7 +94,7 @@ export const ProfileCard3D: React.FC = () => {
                 y: backplateY,
               }
         }
-        className="absolute inset-x-3 inset-y-4 rounded-[20px] bg-gradient-to-br from-primary-tint via-surface-subtle to-outline/60 border border-outline-strong/70 -rotate-2 shadow-[0_24px_48px_-20px_rgba(37,99,235,0.22)] dark:shadow-[0_24px_48px_-20px_rgba(37,99,235,0.35)] pointer-events-none"
+        className="absolute inset-x-3 inset-y-4 rounded-[20px] bg-gradient-to-br from-primary-tint/75 via-surface-subtle/70 to-outline/50 dark:from-[#1E3A8A]/30 dark:via-[#0B1426]/40 dark:to-white/5 backdrop-blur-md border border-outline-strong/70 dark:border-white/15 -rotate-2 shadow-[0_24px_48px_-20px_rgba(37,99,235,0.22)] dark:shadow-[0_24px_48px_-20px_rgba(37,99,235,0.35)] pointer-events-none"
       />
 
       {/* Interactive 3D Card */}
@@ -114,7 +114,7 @@ export const ProfileCard3D: React.FC = () => {
         }
         whileHover={shouldReduceMotion ? undefined : { scale: 1.01 }}
         transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
-        className="relative bg-surface-card border border-outline-strong/80 rounded-[18px] p-6 md:p-8 flex flex-col justify-between gap-6 md:min-h-[360px] shadow-[0_28px_60px_-20px_rgba(15,23,42,0.18),0_10px_24px_-10px_rgba(37,99,235,0.12),inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[0_28px_60px_-20px_rgba(2,6,23,0.75),0_10px_24px_-10px_rgba(59,130,246,0.22),inset_0_1px_0_rgba(255,255,255,0.08)]"
+        className="relative bg-surface-card/90 dark:bg-[#0B1426]/55 backdrop-blur-xl border border-outline-strong/80 dark:border-white/15 rounded-[18px] p-6 md:p-8 flex flex-col justify-between gap-6 md:min-h-[360px] shadow-[0_28px_60px_-20px_rgba(15,23,42,0.18),0_10px_24px_-10px_rgba(37,99,235,0.12),inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[0_28px_60px_-20px_rgba(2,6,23,0.75),0_10px_24px_-10px_rgba(59,130,246,0.22),inset_0_1px_0_rgba(255,255,255,0.12)]"
       >
         {/* Specular Light Sheen Overlay */}
         {!shouldReduceMotion && (
@@ -130,12 +130,12 @@ export const ProfileCard3D: React.FC = () => {
         {/* Top Header Layer */}
         <div
           style={shouldReduceMotion ? undefined : { transform: 'translateZ(20px)' }}
-          className="relative z-10 flex items-center justify-between gap-4 border-b border-outline pb-4"
+          className="relative z-10 flex items-center justify-between gap-4 border-b border-outline dark:border-white/15 pb-4"
         >
-          <span className="font-label text-[13px] leading-[18px] font-medium text-muted-slate">
+          <span className="font-label text-[13px] leading-[18px] font-medium text-muted-slate dark:text-slate-300">
             {t.profileCard.location}
           </span>
-          <span className="font-label text-[12px] leading-[16px] font-semibold text-primary whitespace-nowrap shrink-0">
+          <span className="font-label text-[12px] leading-[16px] font-semibold text-primary dark:text-[#60A5FA] whitespace-nowrap shrink-0">
             {t.profileCard.roleBadge}
           </span>
         </div>
@@ -158,7 +158,7 @@ export const ProfileCard3D: React.FC = () => {
               <div
                 aria-hidden="true"
                 style={shouldReduceMotion ? undefined : { transform: 'translateZ(-14px)' }}
-                className="absolute -inset-2 rounded-[16px] bg-gradient-to-b from-surface-subtle to-primary-tint/50 border border-outline"
+                className="absolute -inset-2 rounded-[16px] bg-gradient-to-b from-surface-subtle/85 to-primary-tint/45 dark:from-white/10 dark:to-primary/15 backdrop-blur-sm border border-outline dark:border-white/15"
               />
 
               {/* Elevated Portrait Frame */}
@@ -204,21 +204,21 @@ export const ProfileCard3D: React.FC = () => {
         {/* Bottom Metadata Layer */}
         <div
           style={shouldReduceMotion ? undefined : { transform: 'translateZ(22px)' }}
-          className="relative z-10 grid grid-cols-2 gap-4 border-t border-outline pt-4"
+          className="relative z-10 grid grid-cols-2 gap-4 border-t border-outline dark:border-white/15 pt-4"
         >
           <div className="flex flex-col gap-1">
-            <span className="font-label text-[12px] leading-[16px] font-medium text-muted-slate">
+            <span className="font-label text-[12px] leading-[16px] font-medium text-muted-slate dark:text-slate-300">
               {t.profileCard.focusLabel}
             </span>
-            <span className="font-label text-[13px] leading-[18px] font-semibold text-on-surface">
+            <span className="font-label text-[13px] leading-[18px] font-semibold text-on-surface dark:text-white">
               {t.profileCard.focusValue}
             </span>
           </div>
           <div className="flex flex-col gap-1">
-            <span className="font-label text-[12px] leading-[16px] font-medium text-muted-slate">
+            <span className="font-label text-[12px] leading-[16px] font-medium text-muted-slate dark:text-slate-300">
               {t.profileCard.languagesLabel}
             </span>
-            <span className="font-label text-[13px] leading-[18px] font-semibold text-on-surface">
+            <span className="font-label text-[13px] leading-[18px] font-semibold text-on-surface dark:text-white">
               {t.profileCard.languagesValue}
             </span>
           </div>

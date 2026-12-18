@@ -58,8 +58,7 @@ export const TRANSLATIONS = {
       headlineAria: 'Hi, I’m Darika Kim.',
       bioPrefix:
         'I’m a Web Programming student at Passerelles Numériques Cambodia. I design responsive interfaces in Figma and build websites with HTML, CSS, JavaScript, Tailwind CSS, and Laravel. At SKAI Technology, I worked as a UI/UX Design Intern on ',
-      bioBetween1: ', ',
-      bioBetween2: ', and ',
+      bioBetween2: ' and ',
       bioBetween3: ', and as a Junior Designer on ',
       bioSuffix: '.',
       viewWork: 'View My Work',
@@ -76,7 +75,7 @@ export const TRANSLATIONS = {
     featuredWork: {
       heading: 'Featured Work at SKAI Technology',
       subtitle:
-        'Product and client work from my UI/UX Design internship (Sorya AI, ABA, Fura Habitech) and Junior Designer role (WIN CLEAN Cambodia) in Phnom Penh.',
+        'Product and client work from my UI/UX Design internship (Sorya AI and Fura Habitech) and Junior Designer role (WIN CLEAN Cambodia) in Phnom Penh.',
       contributionLabel: 'My contribution',
       viewCaseStudy: 'View Case Study',
       sorya: {
@@ -86,14 +85,6 @@ export const TRANSLATIONS = {
           'Sorya AI helps teams manage files, organize projects, and create documents with AI, including documents in Khmer.',
         contribution:
           'Designed desktop and mobile interfaces for file management, project workspaces, and document editing—covering file upload, document search, and explicit empty, success, and error states.',
-      },
-      aba: {
-        role: 'UI/UX Design Intern · Web & Mobile UI',
-        title: 'ABA · Digital Interface & Flows',
-        summary:
-          'Designed structured user flows, responsive UI screens, and clear confirmation states for digital service journeys during my internship at SKAI Technology.',
-        contribution:
-          'Mapped multi-step flows in Figma, organized reusable interface components, participated in senior design reviews, and supported QA verification across breakpoints.',
       },
       fura: {
         role: 'UI/UX Design Intern · Responsive Web UI',
@@ -310,7 +301,7 @@ export const TRANSLATIONS = {
             'Explored correlation patterns and feature distributions in Python',
             'Documented findings clearly for academic project review',
           ],
-          image: '/assets/aistudio/image_bd50a673.png',
+          image: '/assets/student-performance-dashboard.png',
           imageAlt:
             'Student Performance Dashboard showing student count, average subject scores, academic details table, participation rate, and examination results charts.',
           imageAspect: 'auto',
@@ -496,7 +487,7 @@ export const TRANSLATIONS = {
           period: '3 August–3 December 2026 · Phnom Penh',
           title: 'SKAI Technology · UI/UX Design Intern',
           description:
-            'Designed responsive Figma interfaces, mapped user flows, participated in design reviews, and supported QA across internship projects including Sorya AI, ABA, and Fura Habitech.',
+            'Designed responsive Figma interfaces, mapped user flows, participated in design reviews, and supported QA across internship projects including Sorya AI and Fura Habitech.',
         },
         {
           id: 'pnc',
@@ -574,41 +565,6 @@ export const TRANSLATIONS = {
         editorSpecLabel: 'Bilingual Typography Spec',
         editorSpecDesc:
           'Structured document editing canvas with AI drafting actions and Khmer script support.',
-        nextLabel: 'Next: ABA',
-      },
-      aba: {
-        kicker: 'Case Study · SKAI Technology Internship',
-        title: 'ABA · Digital Interface & Flows',
-        subtitle:
-          'Designed structured user flows, responsive Figma components, and interactive screen states as part of my UI/UX Design internship at SKAI Technology.',
-        roleValue: 'UI/UX Design Intern',
-        roleNote: 'Figma flows, UI screens & QA support',
-        scopeValue: 'Web & Mobile UI',
-        scopeNote: 'Component layout, states & prototypes',
-        focusLabel: 'Collaboration',
-        focusValue: 'Reviews & QA',
-        focusNote: 'Design reviews and implementation checks',
-        overview:
-          'During my internship at SKAI Technology, I contributed to the ABA project by organizing multi-step user journeys into clear, predictable screens across desktop and mobile viewports.',
-        contribution:
-          'I mapped user flows in Figma, built responsive interface layouts and reusable components, iterated quickly after senior design reviews, and supported QA verification to ensure visual consistency.',
-        decisions: [
-          {
-            title: 'Step-by-Step Flow Clarity',
-            body: 'Grouped dense actions into clear sequential steps so users can review details before confirming.',
-          },
-          {
-            title: 'Consistent Component Hierarchy',
-            body: 'Aligned spacing, typography, and interactive card patterns across screens for predictable navigation.',
-          },
-          {
-            title: 'Design Review & QA Alignment',
-            body: 'Verified edge states, mobile touch targets, and layout behavior alongside engineering reviews.',
-          },
-        ],
-        screensHeading: 'Final Screen',
-        screensSubheading: 'Desktop banking hero, top navigation hierarchy, and language switcher designed in Figma.',
-        prevLabel: 'Previous: Sorya AI',
         nextLabel: 'Next: Fura Habitech',
       },
       fura: {
@@ -643,7 +599,7 @@ export const TRANSLATIONS = {
         ],
         screensHeading: 'Final Screens',
         screensSubheading: 'Responsive desktop and mobile property detail layout for Winghouse L designed in Figma.',
-        prevLabel: 'Previous: ABA',
+        prevLabel: 'Previous: Sorya AI',
         nextLabel: 'Next: WIN CLEAN Cambodia',
       },
       winClean: {
@@ -686,7 +642,7 @@ export const TRANSLATIONS = {
     },
   },
   km: {
-    brandName: 'ដារីកា គីម',
+    brandName: 'ដារីកា គឹម',
     brandTagline: 'អ្នករចនា UI/UX និងអ្នកអភិវឌ្ឍន៍ Frontend',
     nav: {
       home: 'ទំព័រដើម',
@@ -707,11 +663,10 @@ export const TRANSLATIONS = {
         'អ្នករចនា UI/UX កម្រិតដំបូង · SKAI Technology',
         'គំរូ Figma · Laravel និង Tailwind CSS',
       ],
-      headlineWords: ['សួស្តី!', 'ខ្ញុំឈ្មោះ', 'ដារីកា', 'គីម។'],
-      headlineAria: 'សួស្តី! ខ្ញុំឈ្មោះ ដារីកា គីម។',
+      headlineWords: ['សួស្តី!', 'ខ្ញុំឈ្មោះ', 'ដារីកា', 'គឹម។'],
+      headlineAria: 'សួស្តី! ខ្ញុំឈ្មោះ ដារីកា គឹម។',
       bioPrefix:
         'ខ្ញុំជានិស្សិតជំនាញសរសេរកម្មវិធីគេហទំព័រនៅ Passerelles Numériques Cambodia។ ខ្ញុំរចនាផ្ទៃប្រើប្រាស់ឆ្លើយតបគ្រប់ទំហំអេក្រង់ក្នុង Figma និងបង្កើតគេហទំព័រជាមួយ HTML, CSS, JavaScript, Tailwind CSS និង Laravel។ នៅ SKAI Technology ខ្ញុំបានធ្វើការជាកម្មសិក្សាការីរចនា UI/UX លើគម្រោង ',
-      bioBetween1: ', ',
       bioBetween2: ' និង ',
       bioBetween3: ' ព្រមទាំងជាអ្នករចនាដំបូង (Junior Designer) លើគម្រោង ',
       bioSuffix: '។',
@@ -729,7 +684,7 @@ export const TRANSLATIONS = {
     featuredWork: {
       heading: 'ស្នាដៃសំខាន់ៗនៅ SKAI Technology',
       subtitle:
-        'គម្រោងផលិតផល និងអតិថិជនពីកម្មសិក្សា UI/UX (Sorya AI, ABA, Fura Habitech) និងតួនាទី Junior Designer (WIN CLEAN Cambodia) នៅរាជធានីភ្នំពេញ។',
+        'គម្រោងផលិតផល និងអតិថិជនពីកម្មសិក្សា UI/UX (Sorya AI និង Fura Habitech) និងតួនាទី Junior Designer (WIN CLEAN Cambodia) នៅរាជធានីភ្នំពេញ។',
       contributionLabel: 'ការចូលរួមរបស់ខ្ញុំ',
       viewCaseStudy: 'មើលករណីសិក្សា',
       sorya: {
@@ -739,14 +694,6 @@ export const TRANSLATIONS = {
           'Sorya AI ជួយក្រុមការងារគ្រប់គ្រងឯកសារ រៀបចំគម្រោង និងបង្កើតឯកសារជាមួយ AI រួមទាំងឯកសារជាភាសាខ្មែរ។',
         contribution:
           'រចនាផ្ទៃប្រើប្រាស់លើកុំព្យូទ័រ និងទូរស័ព្ទសម្រាប់ការគ្រប់គ្រងឯកសារ គម្រោង និងកម្មវិធីកែសម្រួលឯកសារ — រួមមានការផ្ទុកឯកសារ ការស្វែងរក និងស្ថានភាពទទេ ជោគជ័យ និងកំហុស។',
-      },
-      aba: {
-        role: 'កម្មសិក្សាការី UI/UX · គេហទំព័រ និងទូរស័ព្ទ',
-        title: 'ABA · ផ្ទៃប្រើប្រាស់ឌីជីថល និងលំហូរការងារ',
-        summary:
-          'រចនាលំហូរអ្នកប្រើប្រាស់ ទំព័រ UI ដែលឆ្លើយតបគ្រប់អេក្រង់ និងស្ថានភាពបញ្ជាក់ច្បាស់លាស់សម្រាប់សេវាកម្មឌីជីថលក្នុងអំឡុងពេលកម្មសិក្សានៅ SKAI Technology។',
-        contribution:
-          'គូសបង្ហាញលំហូរច្រើនជំហានក្នុង Figma រៀបចំសមាសភាគ UI ដែលអាចប្រើឡើងវិញបាន ចូលរួមការត្រួតពិនិត្យការរចនា និងគាំទ្រការធ្វើតេស្ត QA។',
       },
       fura: {
         role: 'កម្មសិក្សាការី UI/UX · គេហទំព័រ Responsive',
@@ -899,11 +846,11 @@ export const TRANSLATIONS = {
           ],
           image: '/assets/aistudio/image_175588ec.png',
           imageAlt:
-            'ដារីកា គីម និងមិត្តរួមក្រុម Passerelles Numériques Cambodia កំពុងធ្វើបទបង្ហាញគម្រោង CBC Hackathon។',
+            'ដារីកា គឹម និងមិត្តរួមក្រុម Passerelles Numériques Cambodia កំពុងធ្វើបទបង្ហាញគម្រោង CBC Hackathon។',
           gallery: [
             {
               src: '/assets/aistudio/image_175588ec.png',
-              alt: 'ដារីកា គីម និងមិត្តរួមក្រុម Passerelles Numériques Cambodia កំពុងធ្វើបទបង្ហាញគម្រោង CBC Hackathon។',
+              alt: 'ដារីកា គឹម និងមិត្តរួមក្រុម Passerelles Numériques Cambodia កំពុងធ្វើបទបង្ហាញគម្រោង CBC Hackathon។',
             },
             {
               src: '/assets/aistudio/image_95210189.png',
@@ -963,7 +910,7 @@ export const TRANSLATIONS = {
             'ស្វែងរកទំនាក់ទំនង និងទំនោរទិន្នន័យក្នុង Python',
             'សរសេររបាយការណ៍លទ្ធផលសម្រាប់ការពិនិត្យសិក្សា',
           ],
-          image: '/assets/aistudio/image_bd50a673.png',
+          image: '/assets/student-performance-dashboard.png',
           imageAlt:
             'ផ្ទាំងទិន្នន័យ Student Performance Dashboard បង្ហាញចំនួនសិស្ស ពិន្ទុមធ្យមតាមមុខវិជ្ជា តារាងព័ត៌មានសិក្សា និងក្រាហ្វិកលទ្ធផលប្រឡង។',
           imageAspect: 'auto',
@@ -1046,27 +993,27 @@ export const TRANSLATIONS = {
           ],
           image: '/assets/aistudio/image_e2f68366.png',
           imageAlt:
-            'ដារីកា គីម កំពុងកាន់មីក្រូហ្វូនសម្ភាសន៍សិស្សចូលរួមក្នុងកម្មវិធីសាលា Passerelles Numériques Cambodia។',
+            'ដារីកា គឹម កំពុងកាន់មីក្រូហ្វូនសម្ភាសន៍សិស្សចូលរួមក្នុងកម្មវិធីសាលា Passerelles Numériques Cambodia។',
           gallery: [
             {
               src: '/assets/aistudio/image_e2f68366.png',
-              alt: 'ដារីកា គីម កំពុងកាន់មីក្រូហ្វូនសម្ភាសន៍សិស្សចូលរួមក្នុងកម្មវិធីសាលា Passerelles Numériques Cambodia។',
+              alt: 'ដារីកា គឹម កំពុងកាន់មីក្រូហ្វូនសម្ភាសន៍សិស្សចូលរួមក្នុងកម្មវិធីសាលា Passerelles Numériques Cambodia។',
             },
             {
               src: '/assets/aistudio/image_f6a5cd0f.png',
-              alt: 'ដារីកា គីម និងក្រុមអ្នកស្ម័គ្រចិត្ត PNC កំពុងរៀបចំសំណួរសម្ភាសន៍រួមគ្នាក្នុងកម្មវិធី។',
+              alt: 'ដារីកា គឹម និងក្រុមអ្នកស្ម័គ្រចិត្ត PNC កំពុងរៀបចំសំណួរសម្ភាសន៍រួមគ្នាក្នុងកម្មវិធី។',
             },
             {
               src: '/assets/aistudio/image_59fea5af.png',
-              alt: 'ដារីកា គីម ជាមួយក្រុមអ្នកស្ម័គ្រចិត្ត PNC នៅក្បែរស្តង់ពិព័រណ៍ការងារ Passerelles Numériques Cambodia។',
+              alt: 'ដារីកា គឹម ជាមួយក្រុមអ្នកស្ម័គ្រចិត្ត PNC នៅក្បែរស្តង់ពិព័រណ៍ការងារ Passerelles Numériques Cambodia។',
             },
             {
               src: '/assets/aistudio/image_7670de0a.png',
-              alt: 'ដារីកា គីម ពាក់កាតអ្នកស្ម័គ្រចិត្ត PNC ស្វាគមន៍ភ្ញៀវចូលរួមក្នុងបរិវេណសាលា។',
+              alt: 'ដារីកា គឹម ពាក់កាតអ្នកស្ម័គ្រចិត្ត PNC ស្វាគមន៍ភ្ញៀវចូលរួមក្នុងបរិវេណសាលា។',
             },
             {
               src: '/assets/aistudio/image_3c7634af.png',
-              alt: 'ដារីកា គីម និងក្រុមអ្នកស្ម័គ្រចិត្ត PNC ឈរនៅមុខផ្ទាំងកម្មវិធីពិព័រណ៍ការងារ និងការសិក្សាលើកទី៨ នៅ Passerelles Numériques Cambodia។',
+              alt: 'ដារីកា គឹម និងក្រុមអ្នកស្ម័គ្រចិត្ត PNC ឈរនៅមុខផ្ទាំងកម្មវិធីពិព័រណ៍ការងារ និងការសិក្សាលើកទី៨ នៅ Passerelles Numériques Cambodia។',
             },
           ],
         },
@@ -1148,7 +1095,7 @@ export const TRANSLATIONS = {
           period: '៣ សីហា–៣ ធ្នូ ២០២៦ · ភ្នំពេញ',
           title: 'SKAI Technology · កម្មសិក្សាការីរចនា UI/UX',
           description:
-            'រចនាផ្ទៃប្រើប្រាស់ Responsive ក្នុង Figma គូសលំហូរអ្នកប្រើ ចូលរួមពិនិត្យការរចនា និងគាំទ្រការធ្វើតេស្ត QA លើគម្រោងដូចជា Sorya AI, ABA និង Fura Habitech។',
+            'រចនាផ្ទៃប្រើប្រាស់ Responsive ក្នុង Figma គូសលំហូរអ្នកប្រើ ចូលរួមពិនិត្យការរចនា និងគាំទ្រការធ្វើតេស្ត QA លើគម្រោងដូចជា Sorya AI និង Fura Habitech។',
         },
         {
           id: 'pnc',
@@ -1179,7 +1126,7 @@ export const TRANSLATIONS = {
       emailCopied: 'បានចម្លងអ៊ីមែល',
     },
     footer: {
-      copyright: '© ២០២៦ ដារីកា គីម',
+      copyright: '© ២០២៦ ដារីកា គឹម',
     },
     caseStudies: {
       backToPortfolio: 'ត្រឡប់ទៅផលប័ត្រ',
@@ -1225,41 +1172,6 @@ export const TRANSLATIONS = {
         editorSpecTitle: '៣. កម្មវិធីកែឯកសារ AI (អង់គ្លេស និងខ្មែរ)',
         editorSpecLabel: 'ស្តង់ដារពុម្ពអក្សរពីរភាសា',
         editorSpecDesc: 'ផ្ទៃព្រាងឯកសារជាមួយមុខងារ AI និងការគាំទ្រអក្សរខ្មែរពេញលេញ។',
-        nextLabel: 'បន្ទាប់៖ ABA',
-      },
-      aba: {
-        kicker: 'ករណីសិក្សា · កម្មសិក្សានៅ SKAI Technology',
-        title: 'ABA · ផ្ទៃប្រើប្រាស់ឌីជីថល និងលំហូរការងារ',
-        subtitle:
-          'រចនាលំហូរអ្នកប្រើប្រាស់ សមាសភាគ Figma និងស្ថានភាពអេក្រង់អន្តរកម្មក្នុងអំឡុងពេលកម្មសិក្សា UI/UX នៅ SKAI Technology។',
-        roleValue: 'កម្មសិក្សាការីរចនា UI/UX',
-        roleNote: 'លំហូរ Figma អេក្រង់ UI និង QA',
-        scopeValue: 'UI គេហទំព័រ និងទូរស័ព្ទ',
-        scopeNote: 'ប្លង់សមាសភាគ ស្ថានភាព និងគំរូ',
-        focusLabel: 'ការសហការ',
-        focusValue: 'ការពិនិត្យ និង QA',
-        focusNote: 'ការពិនិត្យការរចនា និងផ្ទៀងផ្ទាត់កូដ',
-        overview:
-          'ក្នុងអំឡុងពេលកម្មសិក្សានៅ SKAI Technology ខ្ញុំបានចូលរួមរៀបចំដំណើរការប្រើប្រាស់ច្រើនជំហានសម្រាប់គម្រោង ABA ទៅជាអេក្រង់ច្បាស់លាស់ទាំងលើកុំព្យូទ័រ និងទូរស័ព្ទ។',
-        contribution:
-          'ខ្ញុំបានគូសលំហូរអ្នកប្រើក្នុង Figma រចនាប្លង់ Responsive និងសមាសភាគប្រើឡើងវិញ កែលម្អតាមការពិនិត្យការរចនា និងគាំទ្រការធ្វើតេស្ត QA។',
-        decisions: [
-          {
-            title: 'ភាពច្បាស់លាស់នៃជំហានលំហូរ',
-            body: 'បែងចែកសកម្មភាពជាជំហានបន្តបន្ទាប់ដើម្បីឱ្យអ្នកប្រើអាចផ្ទៀងផ្ទាត់ព័ត៌មានមុនបញ្ជាក់។',
-          },
-          {
-            title: 'លំដាប់សមាសភាគឯកភាពគ្នា',
-            body: 'រៀបចំគម្លាត ពុម្ពអក្សរ និងកាតបង្ហាញឱ្យដូចគ្នាគ្រប់អេក្រង់ដើម្បីងាយយល់។',
-          },
-          {
-            title: 'ការផ្ទៀងផ្ទាត់ជាមួយក្រុម QA',
-            body: 'ពិនិត្យស្ថានភាពបន្ទាន់ ទំហំប៊ូតុងលើទូរស័ព្ទ និងការបង្ហាញគ្រប់ទំហំអេក្រង់។',
-          },
-        ],
-        screensHeading: 'អេក្រង់គំរូចុងក្រោយ',
-        screensSubheading: 'ទំព័រដើមធនាគារកុំព្យូទ័រ របាររុករក និងប៊ូតុងប្តូរភាសាដែលបានរចនាក្នុង Figma។',
-        prevLabel: 'មុន៖ Sorya AI',
         nextLabel: 'បន្ទាប់៖ Fura Habitech',
       },
       fura: {
@@ -1294,7 +1206,7 @@ export const TRANSLATIONS = {
         ],
         screensHeading: 'អេក្រង់គំរូចុងក្រោយ',
         screensSubheading: 'ទំព័រលំនៅដ្ឋាន Responsive លើកុំព្យូទ័រ និងទូរស័ព្ទសម្រាប់ Winghouse L ដែលបានរចនាក្នុង Figma។',
-        prevLabel: 'មុន៖ ABA',
+        prevLabel: 'មុន៖ Sorya AI',
         nextLabel: 'បន្ទាប់៖ WIN CLEAN Cambodia',
       },
       winClean: {
