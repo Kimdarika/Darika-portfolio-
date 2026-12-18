@@ -1,14 +1,22 @@
 export type RouteView = 'home' | 'sorya-ai' | 'aba' | 'fura-habitech' | 'win-clean';
 
+export interface ProjectGalleryImage {
+  src: string;
+  alt: string;
+}
+
 export interface SchoolProject {
   id: string;
   title: string;
   summary: string;
   tags: string[];
-  category: 'design' | 'frontend' | 'data';
+  category: 'design' | 'frontend' | 'data' | 'volunteer';
   role: string;
   details: string;
   outcomes: string[];
+  image?: string;
+  imageAlt?: string;
+  gallery?: ProjectGalleryImage[];
 }
 
 export interface SkillGroup {
@@ -182,6 +190,43 @@ export const SCHOOL_PROJECTS: SchoolProject[] = [
       'Created interactive product variant switcher in vanilla JavaScript',
       'Built responsive feature comparison grid across breakpoints',
       'Optimized layout structure for clear product storytelling',
+    ],
+  },
+  {
+    id: 'pnc-event-volunteer',
+    title: 'PNC School Event Volunteer · Interviewer',
+    summary:
+      'Volunteered as an on-site interviewer at a Passerelles Numériques Cambodia school event, engaging visitors and gathering feedback.',
+    tags: ['Volunteer', 'PNC Event', 'Communication'],
+    category: 'volunteer',
+    role: 'Event Volunteer · Interviewer at PNC',
+    details:
+      'Volunteered as an interviewer during the Passerelles Numériques Cambodia (PNC) Career Fair and campus exhibition event. Collaborated with the student volunteer team to prepare interview questions, conduct friendly on-site interviews with visiting students and guests, and capture event highlights.',
+    outcomes: [
+      'Conducted on-site interviews with visiting students and event attendees',
+      'Represented Passerelles Numériques Cambodia with welcoming communication',
+      'Collaborated with the student organizing and media team to capture event highlights',
+    ],
+    image: '/assets/aistudio/image_e2f68366.png',
+    imageAlt:
+      'Darika Kim holding a microphone interviewing a visiting student at a Passerelles Numériques Cambodia school event.',
+    gallery: [
+      {
+        src: '/assets/aistudio/image_e2f68366.png',
+        alt: 'Darika Kim holding a microphone interviewing a visiting student at a Passerelles Numériques Cambodia school event.',
+      },
+      {
+        src: '/assets/aistudio/image_f6a5cd0f.png',
+        alt: 'Darika Kim and fellow PNC event volunteers reviewing interview questions together during the event.',
+      },
+      {
+        src: '/assets/aistudio/image_59fea5af.png',
+        alt: 'Darika Kim with PNC volunteer teammates beside the Passerelles Numériques Cambodia Career Fair booth frame.',
+      },
+      {
+        src: '/assets/aistudio/image_7670de0a.png',
+        alt: 'Darika Kim wearing her PNC volunteer badge greeting visitors on campus during the school event.',
+      },
     ],
   },
 ];

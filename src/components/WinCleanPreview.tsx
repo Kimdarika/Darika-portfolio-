@@ -8,19 +8,21 @@ interface WinCleanPreviewProps {
 
 const COPY = {
   en: {
-    headerTitle: 'WIN CLEAN · Property Management (Desktop & Mobile)',
+    headerTitle: 'WIN CLEAN Cambodia · Corporate Website Showcase',
     badge: 'Figma Design',
-    alt: 'WIN Clean Property Management desktop and mobile Figma design showing EN and Khmer language switcher, hero headline Your building kept to the highest standard, Request a quote CTA, and property type selector.',
-    caption: 'Desktop & mobile corporate website designed in Figma — EN / ខ្មែរ switcher, direct quote entry, and property-type selection.',
-    zoomLabel: 'Expand WIN CLEAN screenshot',
+    alt: 'WIN Clean Cambodia multilingual corporate website Figma showcase displaying hero, company history, cleaning and property management services, industries served, why choose Win Clean, latest news, and mobile layouts.',
+    caption:
+      'Full multilingual corporate website designed in Figma — desktop and mobile views covering hero, services, industries served, company timeline, news, and quote flow.',
+    zoomLabel: 'Expand WIN CLEAN website showcase',
     closeLabel: 'Close expanded view',
   },
   km: {
-    headerTitle: 'WIN CLEAN · ការគ្រប់គ្រងអគារ (កុំព្យូទ័រ និងទូរស័ព្ទ)',
+    headerTitle: 'WIN CLEAN កម្ពុជា · គំរូគេហទំព័រសាជីវកម្មពេញលេញ',
     badge: 'រចនាក្នុង Figma',
-    alt: 'ការរចនាគេហទំព័រ WIN Clean Property Management ទាំងកុំព្យូទ័រ និងទូរស័ព្ទ បង្ហាញប៊ូតុងប្តូរភាសា EN និងខ្មែរ ចំណងជើង Your building kept to the highest standard ប៊ូតុង Request a quote និងជម្រើសប្រភេទអគារ។',
-    caption: 'គេហទំព័រសាជីវកម្មលើកុំព្យូទ័រ និងទូរស័ព្ទរចនាក្នុង Figma — ប៊ូតុងប្តូរភាសា EN / ខ្មែរ ផ្លូវស្នើតម្លៃ និងការជ្រើសរើសប្រភេទអគារ។',
-    zoomLabel: 'ពង្រីករូបភាព WIN CLEAN',
+    alt: 'ការរចនាគេហទំព័រសាជីវកម្មពហុភាសា WIN Clean Cambodia ក្នុង Figma បង្ហាញទំព័រដើម ប្រវត្តិក្រុមហ៊ុន សេវាកម្ម វិស័យអតិថិជន ព័ត៌មានថ្មីៗ និងទិដ្ឋភាពទូរស័ព្ទ។',
+    caption:
+      'គេហទំព័រសាជីវកម្មពហុភាសាពេញលេញរចនាក្នុង Figma — ទិដ្ឋភាពកុំព្យូទ័រ និងទូរស័ព្ទ រួមមានទំព័រដើម សេវាកម្ម វិស័យអតិថិជន ព័ត៌មាន និងផ្លូវស្នើតម្លៃ។',
+    zoomLabel: 'ពង្រីករូបភាពគេហទំព័រ WIN CLEAN',
     closeLabel: 'បិទទិដ្ឋភាពពង្រីក',
   },
 } as const;
@@ -31,7 +33,8 @@ export const WinCleanPreview: React.FC<WinCleanPreviewProps> = ({ compact = fals
 
   return (
     <FigmaShowcaseFrame
-      src="/assets/aistudio/image_b1bb3e17.png"
+      src="/assets/aistudio/image_5639550a.png"
+      frameBgClass="bg-white"
       compact={compact}
       {...copy}
     />

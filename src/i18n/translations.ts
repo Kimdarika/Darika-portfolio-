@@ -5,10 +5,13 @@ export interface LocalizedProject {
   title: string;
   summary: string;
   tags: string[];
-  category: 'design' | 'frontend' | 'data';
+  category: 'design' | 'frontend' | 'data' | 'volunteer';
   role: string;
   details: string;
   outcomes: string[];
+  image?: string;
+  imageAlt?: string;
+  gallery?: { src: string; alt: string }[];
 }
 
 export interface LocalizedTimelineEntry {
@@ -143,10 +146,13 @@ export const TRANSLATIONS = {
         { id: 'design' as const, label: 'UI/UX & Design' },
         { id: 'frontend' as const, label: 'Frontend' },
         { id: 'data' as const, label: 'Data & Python' },
+        { id: 'volunteer' as const, label: 'Volunteer' },
       ],
       details: 'Details',
       modalContributions: 'Key Contributions',
       modalClose: 'Close',
+      modalViewImage: 'View full photo',
+      modalCloseImage: 'Close photo view',
       items: [
         {
           id: 'krusarthmey-vc2',
@@ -281,6 +287,43 @@ export const TRANSLATIONS = {
             'Created interactive product variant switcher in vanilla JavaScript',
             'Built responsive feature comparison grid across breakpoints',
             'Optimized layout structure for clear product storytelling',
+          ],
+        },
+        {
+          id: 'pnc-event-volunteer',
+          title: 'PNC School Event Volunteer · Interviewer',
+          summary:
+            'Volunteered as an on-site interviewer at a Passerelles Numériques Cambodia school event, engaging visitors and gathering feedback.',
+          tags: ['Volunteer', 'PNC Event', 'Communication'],
+          category: 'volunteer',
+          role: 'Event Volunteer · Interviewer at PNC',
+          details:
+            'Volunteered as an interviewer during the Passerelles Numériques Cambodia (PNC) Career Fair and campus exhibition event. Collaborated with the student volunteer team to prepare interview questions, conduct friendly on-site interviews with visiting students and guests, and capture event highlights.',
+          outcomes: [
+            'Conducted on-site interviews with visiting students and event attendees',
+            'Represented Passerelles Numériques Cambodia with welcoming communication',
+            'Collaborated with the student organizing and media team to capture event highlights',
+          ],
+          image: '/assets/aistudio/image_e2f68366.png',
+          imageAlt:
+            'Darika Kim holding a microphone interviewing a visiting student at a Passerelles Numériques Cambodia school event.',
+          gallery: [
+            {
+              src: '/assets/aistudio/image_e2f68366.png',
+              alt: 'Darika Kim holding a microphone interviewing a visiting student at a Passerelles Numériques Cambodia school event.',
+            },
+            {
+              src: '/assets/aistudio/image_f6a5cd0f.png',
+              alt: 'Darika Kim and fellow PNC event volunteers reviewing interview questions together during the event.',
+            },
+            {
+              src: '/assets/aistudio/image_59fea5af.png',
+              alt: 'Darika Kim with PNC volunteer teammates beside the Passerelles Numériques Cambodia Career Fair booth frame.',
+            },
+            {
+              src: '/assets/aistudio/image_7670de0a.png',
+              alt: 'Darika Kim wearing her PNC volunteer badge greeting visitors on campus during the school event.',
+            },
           ],
         },
       ] as LocalizedProject[],
@@ -617,10 +660,13 @@ export const TRANSLATIONS = {
         { id: 'design' as const, label: 'UI/UX និងរចនា' },
         { id: 'frontend' as const, label: 'Frontend' },
         { id: 'data' as const, label: 'ទិន្នន័យ និង Python' },
+        { id: 'volunteer' as const, label: 'ការងារស្ម័គ្រចិត្ត' },
       ],
       details: 'ព័ត៌មានលម្អិត',
       modalContributions: 'ការរួមចំណែកសំខាន់ៗ',
       modalClose: 'បិទ',
+      modalViewImage: 'មើលរូបភាពពេញ',
+      modalCloseImage: 'បិទរូបភាព',
       items: [
         {
           id: 'krusarthmey-vc2',
@@ -755,6 +801,43 @@ export const TRANSLATIONS = {
             'បង្កើតប៊ូតុងប្តូរពណ៌ផលិតផលដោយប្រើ JavaScript',
             'រៀបចំតារាងប្រៀបធៀបលក្ខណៈសម្បត្តិគ្រប់អេក្រង់',
             'រៀបចំរចនាសម្ព័ន្ធបង្ហាញផលិតផលឱ្យទាក់ទាញ',
+          ],
+        },
+        {
+          id: 'pnc-event-volunteer',
+          title: 'អ្នកស្ម័គ្រចិត្តកម្មវិធីសាលា PNC · អ្នកសម្ភាសន៍',
+          summary:
+            'ចូលរួមស្ម័គ្រចិត្តជាអ្នកសម្ភាសន៍ក្នុងកម្មវិធីសាលា Passerelles Numériques Cambodia ដើម្បីភ្ជាប់ទំនាក់ទំនង និងប្រមូលមតិយោបល់ពីអ្នកចូលរួម។',
+          tags: ['ស្ម័គ្រចិត្ត', 'កម្មវិធី PNC', 'ទំនាក់ទំនង'],
+          category: 'volunteer',
+          role: 'អ្នកស្ម័គ្រចិត្តកម្មវិធី · អ្នកសម្ភាសន៍នៅ PNC',
+          details:
+            'បានចូលរួមស្ម័គ្រចិត្តជាអ្នកសម្ភាសន៍ក្នុងកម្មវិធីពិព័រណ៍ការងារ និងព្រឹត្តិការណ៍សាលារបស់ Passerelles Numériques Cambodia (PNC)។ បានសហការជាមួយក្រុមអ្នកស្ម័គ្រចិត្តដើម្បីរៀបចំសំណួរ សម្ភាសន៍សិស្សានុសិស្ស និងភ្ញៀវចូលរួមយ៉ាងរួសរាយ និងចងក្រងសកម្មភាពសំខាន់ៗប្រចាំកម្មវិធី។',
+          outcomes: [
+            'ធ្វើបទសម្ភាសន៍ផ្ទាល់ជាមួយសិស្សានុសិស្ស និងអ្នកចូលរួមក្នុងកម្មវិធី',
+            'តំណាងឱ្យ Passerelles Numériques Cambodia ដោយការទំនាក់ទំនងច្បាស់លាស់ និងរួសរាយ',
+            'សហការជាមួយក្រុមរៀបចំកម្មវិធី និងក្រុមផ្សព្វផ្សាយដើម្បីចងក្រងសកម្មភាពសំខាន់ៗ',
+          ],
+          image: '/assets/aistudio/image_e2f68366.png',
+          imageAlt:
+            'ដារីកា គីម កំពុងកាន់មីក្រូហ្វូនសម្ភាសន៍សិស្សចូលរួមក្នុងកម្មវិធីសាលា Passerelles Numériques Cambodia។',
+          gallery: [
+            {
+              src: '/assets/aistudio/image_e2f68366.png',
+              alt: 'ដារីកា គីម កំពុងកាន់មីក្រូហ្វូនសម្ភាសន៍សិស្សចូលរួមក្នុងកម្មវិធីសាលា Passerelles Numériques Cambodia។',
+            },
+            {
+              src: '/assets/aistudio/image_f6a5cd0f.png',
+              alt: 'ដារីកា គីម និងក្រុមអ្នកស្ម័គ្រចិត្ត PNC កំពុងរៀបចំសំណួរសម្ភាសន៍រួមគ្នាក្នុងកម្មវិធី។',
+            },
+            {
+              src: '/assets/aistudio/image_59fea5af.png',
+              alt: 'ដារីកា គីម ជាមួយក្រុមអ្នកស្ម័គ្រចិត្ត PNC នៅក្បែរស្តង់ពិព័រណ៍ការងារ Passerelles Numériques Cambodia។',
+            },
+            {
+              src: '/assets/aistudio/image_7670de0a.png',
+              alt: 'ដារីកា គីម ពាក់កាតអ្នកស្ម័គ្រចិត្ត PNC ស្វាគមន៍ភ្ញៀវចូលរួមក្នុងបរិវេណសាលា។',
+            },
           ],
         },
       ] as LocalizedProject[],

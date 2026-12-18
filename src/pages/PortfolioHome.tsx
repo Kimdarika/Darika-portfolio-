@@ -23,7 +23,7 @@ interface PortfolioHomeProps {
   onOpenCaseStudy: (view: Exclude<RouteView, 'home'>) => void;
 }
 
-type ProjectFilter = 'all' | 'design' | 'frontend' | 'data';
+type ProjectFilter = 'all' | 'design' | 'frontend' | 'data' | 'volunteer';
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -602,13 +602,25 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
                   }}
                   className="text-left h-full bg-surface-card text-on-surface-card border border-outline rounded-[12px] p-6 flex flex-col justify-between gap-4 hover:border-outline-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-150 cursor-pointer"
                 >
-                  <div className="flex flex-col gap-2">
-                    <h3 className="font-headline text-[18px] leading-[26px] tracking-[-0.1px] font-semibold text-on-surface-card">
-                      {project.title}
-                    </h3>
-                    <p className="font-body text-[14px] leading-[22px] text-muted-slate">
-                      {project.summary}
-                    </p>
+                  <div className="flex flex-col gap-3">
+                    {project.image && (
+                      <div className="w-full overflow-hidden rounded-[8px] border border-outline bg-surface-subtle aspect-[3/2]">
+                        <img
+                          src={project.image}
+                          alt={project.imageAlt ?? project.title}
+                          decoding="async"
+                          className="w-full h-full object-cover object-top block"
+                        />
+                      </div>
+                    )}
+                    <div className="flex flex-col gap-2">
+                      <h3 className="font-headline text-[18px] leading-[26px] tracking-[-0.1px] font-semibold text-on-surface-card">
+                        {project.title}
+                      </h3>
+                      <p className="font-body text-[14px] leading-[22px] text-muted-slate">
+                        {project.summary}
+                      </p>
+                    </div>
                   </div>
                   <div className="w-full flex items-center justify-between gap-2 pt-3 border-t border-outline">
                     <span className="font-label text-[12px] leading-[16px] font-medium text-muted-slate">

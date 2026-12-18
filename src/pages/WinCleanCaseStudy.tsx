@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { ArrowLeft } from 'lucide-react';
 import { RouteView } from '../data/portfolioData';
 import { WinCleanPreview } from '../components/WinCleanPreview';
+import { FigmaShowcaseFrame } from '../components/FigmaShowcaseFrame';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getTranslations } from '../i18n/translations';
 
@@ -180,9 +181,32 @@ export const WinCleanCaseStudy: React.FC<WinCleanCaseStudyProps> = ({ onNavigate
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
-            className="bg-surface-card border border-outline rounded-[16px] p-6 md:p-8 shadow-card"
+            className="bg-surface-card border border-outline rounded-[16px] p-6 md:p-8 shadow-card flex flex-col gap-6"
           >
             <WinCleanPreview />
+            <FigmaShowcaseFrame
+              src="/assets/aistudio/image_b1bb3e17.png"
+              headerTitle={
+                lang === 'km'
+                  ? 'WIN CLEAN · ទិដ្ឋភាពកុំព្យូទ័រ និងទូរស័ព្ទលម្អិត'
+                  : 'WIN CLEAN · Desktop & Mobile Hero Detail'
+              }
+              badge={lang === 'km' ? 'រចនាក្នុង Figma' : 'Figma Design'}
+              alt={
+                lang === 'km'
+                  ? 'ទិដ្ឋភាពលម្អិតនៃទំព័រដើម WIN Clean Property Management ទាំងកុំព្យូទ័រ និងទូរស័ព្ទ។'
+                  : 'WIN Clean Property Management desktop and mobile hero view showing EN and Khmer language switcher and quote CTA.'
+              }
+              caption={
+                lang === 'km'
+                  ? 'ទំព័រដើមលើកុំព្យូទ័រ និងទូរស័ព្ទ រួមមានប៊ូតុងប្តូរភាសា EN / ខ្មែរ និងជម្រើសប្រភេទអគារ។'
+                  : 'Desktop & mobile hero view with EN / ខ្មែរ switcher, direct quote entry, and property-type selector.'
+              }
+              zoomLabel={
+                lang === 'km' ? 'ពង្រីករូបភាពលម្អិត WIN CLEAN' : 'Expand WIN CLEAN detail view'
+              }
+              closeLabel={lang === 'km' ? 'បិទទិដ្ឋភាពពង្រីក' : 'Close expanded view'}
+            />
           </motion.div>
 
           <motion.div

@@ -8,19 +8,21 @@ interface FuraHabitechPreviewProps {
 
 const COPY = {
   en: {
-    headerTitle: 'Fura Habitech · Winghouse L (Desktop & Mobile)',
+    headerTitle: 'Fura Habitech · Responsive Web Platform Showcase',
     badge: 'Figma Design',
-    alt: 'Fura Habitech responsive desktop and mobile UI showing Winghouse L property listing, $190k pricing, On going status badge, photo gallery grid, and Properties Detail specification table.',
-    caption: 'Desktop & mobile responsive property page designed in Figma — photo gallery grid, pricing summary, and structured property details.',
-    zoomLabel: 'Expand Fura Habitech screenshot',
+    alt: 'Fura Habitech responsive web UI showcase in Figma displaying global real asset hero, investment governance framework, construction materials, and real estate project listing cards.',
+    caption:
+      'Responsive real estate investment platform designed in Figma — global hero, governance structure, material systems, and property listing cards.',
+    zoomLabel: 'Expand Fura Habitech platform showcase',
     closeLabel: 'Close expanded view',
   },
   km: {
-    headerTitle: 'Fura Habitech · Winghouse L (កុំព្យូទ័រ និងទូរស័ព្ទ)',
+    headerTitle: 'Fura Habitech · គំរូគេហទំព័រ Responsive ពេញលេញ',
     badge: 'រចនាក្នុង Figma',
-    alt: 'ការរចនាគេហទំព័រ Fura Habitech ទាំងកុំព្យូទ័រ និងទូរស័ព្ទ បង្ហាញបញ្ជីលំនៅដ្ឋាន Winghouse L តម្លៃ $190k វិចិត្រសាលរូបភាព និងតារាងព័ត៌មានលម្អិត Properties Detail។',
-    caption: 'ទំព័រលំនៅដ្ឋាន Responsive លើកុំព្យូទ័រ និងទូរស័ព្ទរចនាក្នុង Figma — វិចិត្រសាលរូបភាព តម្លៃ និងតារាងព័ត៌មានលម្អិត។',
-    zoomLabel: 'ពង្រីករូបភាព Fura Habitech',
+    alt: 'ការរចនាគេហទំព័រ Fura Habitech Responsive ក្នុង Figma បង្ហាញទំព័រដើម ក្របខ័ណ្ឌអភិបាលកិច្ច សម្ភារៈសំណង់ និងកាតបញ្ជីគម្រោងអចលនទ្រព្យ។',
+    caption:
+      'គេហទំព័រវិនិយោគអចលនទ្រព្យ Responsive រចនាក្នុង Figma — ទំព័រដើម ក្របខ័ណ្ឌវិនិយោគ សម្ភារៈសំណង់ និងកាតបញ្ជីលំនៅដ្ឋាន។',
+    zoomLabel: 'ពង្រីករូបភាពគេហទំព័រ Fura Habitech',
     closeLabel: 'បិទទិដ្ឋភាពពង្រីក',
   },
 } as const;
@@ -31,7 +33,8 @@ export const FuraHabitechPreview: React.FC<FuraHabitechPreviewProps> = ({ compac
 
   return (
     <FigmaShowcaseFrame
-      src="/assets/aistudio/image_5f2248b3.png"
+      src="/assets/fura-habitech-white.png"
+      frameBgClass="bg-white"
       compact={compact}
       {...copy}
     />

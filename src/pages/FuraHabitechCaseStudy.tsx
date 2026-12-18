@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { RouteView } from '../data/portfolioData';
 import { FuraHabitechPreview } from '../components/FuraHabitechPreview';
+import { FigmaShowcaseFrame } from '../components/FigmaShowcaseFrame';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getTranslations } from '../i18n/translations';
 
@@ -180,9 +181,32 @@ export const FuraHabitechCaseStudy: React.FC<FuraHabitechCaseStudyProps> = ({ on
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
-            className="bg-surface-card border border-outline rounded-[16px] p-6 md:p-8 shadow-card"
+            className="bg-surface-card border border-outline rounded-[16px] p-6 md:p-8 shadow-card flex flex-col gap-6"
           >
             <FuraHabitechPreview />
+            <FigmaShowcaseFrame
+              src="/assets/aistudio/image_5f2248b3.png"
+              headerTitle={
+                lang === 'km'
+                  ? 'Fura Habitech · ទំព័រលំនៅដ្ឋាន Winghouse L (កុំព្យូទ័រ និងទូរស័ព្ទ)'
+                  : 'Fura Habitech · Winghouse L Property Listing (Desktop & Mobile)'
+              }
+              badge={lang === 'km' ? 'រចនាក្នុង Figma' : 'Figma Design'}
+              alt={
+                lang === 'km'
+                  ? 'ទំព័រលម្អិតលំនៅដ្ឋាន Winghouse L លើកុំព្យូទ័រ និងទូរស័ព្ទ រួមមានវិចិត្រសាលរូបភាព និងតារាងព័ត៌មានលម្អិត។'
+                  : 'Fura Habitech responsive desktop and mobile UI showing Winghouse L property listing, $190k pricing, photo gallery grid, and specification table.'
+              }
+              caption={
+                lang === 'km'
+                  ? 'ទំព័រលំនៅដ្ឋាន Responsive លើកុំព្យូទ័រ និងទូរស័ព្ទ — វិចិត្រសាលរូបភាព តម្លៃ និងតារាងព័ត៌មានលម្អិត។'
+                  : 'Desktop & mobile responsive property page — photo gallery grid, pricing summary, and structured property details.'
+              }
+              zoomLabel={
+                lang === 'km' ? 'ពង្រីកទំព័រ Winghouse L' : 'Expand Winghouse L detail view'
+              }
+              closeLabel={lang === 'km' ? 'បិទទិដ្ឋភាពពង្រីក' : 'Close expanded view'}
+            />
           </motion.div>
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-4">
