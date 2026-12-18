@@ -34,7 +34,8 @@ export const WinCleanPreview: React.FC<WinCleanPreviewProps> = ({ compact = fals
   return (
     <FigmaShowcaseFrame
       src="/assets/aistudio/image_5639550a.png"
-      frameBgClass="bg-white"
+      darkSrc="/assets/win-clean-dark.png"
+      frameBgClass="bg-white dark:bg-[#111A2E]"
       compact={compact}
       {...copy}
     />

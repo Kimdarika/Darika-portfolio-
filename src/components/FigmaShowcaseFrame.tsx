@@ -13,6 +13,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 
 interface FigmaShowcaseFrameProps {
   src: string;
+  darkSrc?: string;
   alt: string;
   headerTitle: string;
   badge: string;
@@ -27,6 +28,7 @@ const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export const FigmaShowcaseFrame: React.FC<FigmaShowcaseFrameProps> = ({
   src,
+  darkSrc,
   alt,
   headerTitle,
   badge,
@@ -87,7 +89,9 @@ export const FigmaShowcaseFrame: React.FC<FigmaShowcaseFrameProps> = ({
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.45, delay: 0.08, ease: EASE_OUT_EXPO }}
-        className="bg-surface-subtle border border-outline rounded-[12px] p-3 md:p-4 flex flex-col gap-3"
+        className={`bg-surface-subtle border border-outline rounded-[12px] flex flex-col ${
+          compact ? 'p-2.5 md:p-3 gap-2' : 'p-3 md:p-4 gap-3'
+        }`}
         style={{ perspective: 1000 }}
       >
         <div className="flex items-center justify-between gap-2 border-b border-outline pb-2">
@@ -146,9 +150,29 @@ export const FigmaShowcaseFrame: React.FC<FigmaShowcaseFrameProps> = ({
                   }
             }
             transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
-            className="w-full h-auto block object-contain"
+            className={`w-full object-contain mx-auto ${
+              compact ? 'h-auto max-h-[240px] md:max-h-[255px]' : 'h-auto'
+            } ${darkSrc ? 'block dark:hidden' : 'block'}`}
             loading="lazy"
           />
+          {darkSrc && (
+            <motion.img
+              src={darkSrc}
+              alt={alt}
+              animate={
+                shouldReduceMotion
+                  ? undefined
+                  : {
+                      scale: isHovered ? 1.02 : 1,
+                    }
+              }
+              transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
+              className={`w-full object-contain mx-auto hidden dark:block ${
+                compact ? 'h-auto max-h-[240px] md:max-h-[255px]' : 'h-auto'
+              }`}
+              loading="lazy"
+            />
+          )}
 
           {/* Dynamic pointer sheen */}
           {!shouldReduceMotion && (
@@ -212,12 +236,23 @@ export const FigmaShowcaseFrame: React.FC<FigmaShowcaseFrameProps> = ({
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
-              <div className="overflow-hidden rounded-[8px] border border-outline bg-surface-subtle">
+              <div
+                className={`overflow-hidden rounded-[8px] border border-outline ${frameBgClass}`}
+              >
                 <img
                   src={src}
                   alt={alt}
-                  className="w-full h-auto max-h-[80vh] object-contain mx-auto block"
+                  className={`w-full h-auto max-h-[80vh] object-contain mx-auto ${
+                    darkSrc ? 'block dark:hidden' : 'block'
+                  }`}
                 />
+                {darkSrc && (
+                  <img
+                    src={darkSrc}
+                    alt={alt}
+                    className="w-full h-auto max-h-[80vh] object-contain mx-auto hidden dark:block"
+                  />
+                )}
               </div>
             </motion.div>
           </motion.div>

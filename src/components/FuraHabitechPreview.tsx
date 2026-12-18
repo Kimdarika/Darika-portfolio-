@@ -34,7 +34,8 @@ export const FuraHabitechPreview: React.FC<FuraHabitechPreviewProps> = ({ compac
   return (
     <FigmaShowcaseFrame
       src="/assets/fura-habitech-white.png"
-      frameBgClass="bg-white"
+      darkSrc="/assets/fura-habitech-dark.png"
+      frameBgClass="bg-white dark:bg-[#111A2E]"
       compact={compact}
       {...copy}
     />

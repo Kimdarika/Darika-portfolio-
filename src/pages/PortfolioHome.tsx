@@ -321,7 +321,7 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
 
       {/* Featured Work at SKAI Technology */}
       <section id="featured-work" className="border-b border-outline">
-        <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-[88px] flex flex-col gap-8 md:gap-12">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-[72px] flex flex-col gap-6 md:gap-8">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -378,7 +378,7 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
                 delay: idx * 0.05,
                 ease: EASE_OUT_EXPO,
               }}
-              className="group/card relative overflow-hidden bg-surface-card border border-outline hover:border-outline-strong rounded-[16px] p-6 md:p-8 shadow-card flex flex-col gap-8 transition-[border-color,box-shadow] duration-200"
+              className="group/card relative overflow-hidden bg-surface-card border border-outline hover:border-outline-strong rounded-[16px] p-5 md:p-6 shadow-card flex flex-col gap-5 transition-[border-color,box-shadow] duration-200"
             >
               {/* Subtle top highlight line on hover */}
               <div
@@ -386,8 +386,8 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
                 className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-primary origin-left scale-x-0 group-hover/card:scale-x-100 transition-transform duration-300 ease-out"
               />
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <div className="lg:col-span-5 flex flex-col gap-4">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div className="lg:col-span-7 flex flex-col gap-3">
                   <motion.div
                     initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, x: -10 }}
                     whileInView={{ opacity: 1, x: 0 }}
@@ -408,7 +408,7 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 0.38, delay: 0.1, ease: EASE_OUT_EXPO }}
-                    className="font-headline text-[24px] leading-[34px] tracking-[-0.3px] font-semibold text-on-surface"
+                    className="font-headline text-[22px] leading-[30px] md:text-[24px] md:leading-[32px] tracking-[-0.3px] font-semibold text-on-surface"
                   >
                     {project.data.title}
                   </motion.h3>
@@ -418,7 +418,7 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 0.38, delay: 0.14, ease: EASE_OUT_EXPO }}
-                    className="font-body text-[16px] leading-[26px] text-muted-slate text-pretty"
+                    className="font-body text-[15px] leading-[24px] text-muted-slate text-pretty"
                   >
                     {project.data.summary}
                   </motion.p>
@@ -428,7 +428,7 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 0.38, delay: 0.18, ease: EASE_OUT_EXPO }}
-                    className="border-t border-outline pt-4 flex flex-col gap-1"
+                    className="border-t border-outline pt-3 flex flex-col gap-1"
                   >
                     <h4 className="font-label text-[13px] leading-[18px] font-semibold text-on-surface">
                       {t.featuredWork.contributionLabel}
@@ -443,7 +443,7 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 0.35, delay: 0.22, ease: EASE_OUT_EXPO }}
-                    className="pt-2"
+                    className="pt-1"
                   >
                     <motion.button
                       type="button"
@@ -451,7 +451,7 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
                       whileHover={shouldReduceMotion ? undefined : { y: -1 }}
                       whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
                       transition={{ duration: 0.15, ease: EASE_OUT_EXPO }}
-                      className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-[8px] bg-primary text-on-primary hover:bg-primary-hover font-label text-[15px] leading-[20px] font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card transition-colors duration-150 ease-out"
+                      className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2 rounded-[8px] bg-primary text-on-primary hover:bg-primary-hover font-label text-[14px] leading-[20px] font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card transition-colors duration-150 ease-out"
                     >
                       <span>{t.featuredWork.viewCaseStudy}</span>
                       <ArrowRight
@@ -462,7 +462,7 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({ onOpenCaseStudy })
                   </motion.div>
                 </div>
 
-                <div className="lg:col-span-7">{project.preview}</div>
+                <div className="lg:col-span-5">{project.preview}</div>
               </div>
             </motion.article>
           ))}
